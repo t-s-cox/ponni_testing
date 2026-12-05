@@ -3,7 +3,7 @@
 Fall 2026 work with [PONNI](https://github.com/mrnorman/ponni) (POrtable Neural Network Inferencing, Matt Norman, ORNL):
 small neural networks trained in PyTorch, exported to ONNX, compiled by the PONNI generator into
 [Kokkos](https://github.com/kokkos/kokkos) C++ headers, and compared with PyTorch and LibTorch
-on an NVIDIA A100 and an Intel Xeon. The final report is `report/PONNI_final_report.docx`; the talk is
+on an NVIDIA A100 and an Intel Xeon. The final report is in `report/PONNI_final_report.docx` and corresponding slides in
 `presentation/PONNI_semester_update.pptx`.
 
 ## Layout
