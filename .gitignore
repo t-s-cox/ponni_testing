@@ -1,0 +1,9 @@
+#made or fetched by readme step 1
+.venv/
+external/
+#made by the jobs
+build/
+mnist/data/
+__pycache__/
+.ipynb_checkpoints/
+node_modules/

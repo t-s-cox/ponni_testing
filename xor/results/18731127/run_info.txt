@@ -1,0 +1,4 @@
+job 18731127 on node0387.palmetto.clemson.edu, Fri Oct 30 05:59:59 EDT 2026
+NVIDIA A100 80GB PCIe, 580.178.04, 81920 MiB
+Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads
+torch 2.14.0+cu126 cuda 12.6

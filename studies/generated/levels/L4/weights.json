@@ -1,0 +1,412 @@
+{
+  "format": "ponni-safetensors",
+  "format_version": 1,
+  "header_bytes": 2032,
+  "learned_parameter_count": 2227,
+  "model_fingerprint": "fnv1a64:c7b6ecdcfcea5bac",
+  "model_num_inputs": 12,
+  "model_num_outputs": 4,
+  "payload_bytes": 8908,
+  "payload_checksum_fnv1a64": "fnv1a64:3936032020282fe0",
+  "scalar_type": "float32",
+  "schema_fingerprint": "fnv1a64:23a25e4e8b962d99",
+  "tensor_count": 24,
+  "tensors": [
+    {
+      "byte_offset": 2040,
+      "byte_size": 80,
+      "canonical_layout": "output",
+      "data_offsets": [
+        0,
+        80
+      ],
+      "dtype": "F32",
+      "element_offset": 0,
+      "learned": true,
+      "name": "dense_0_bias",
+      "shape": [
+        20
+      ]
+    },
+    {
+      "byte_offset": 2120,
+      "byte_size": 960,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        80,
+        1040
+      ],
+      "dtype": "F32",
+      "element_offset": 20,
+      "learned": true,
+      "name": "dense_0_weight",
+      "shape": [
+        20,
+        12
+      ]
+    },
+    {
+      "byte_offset": 3080,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        1040,
+        1064
+      ],
+      "dtype": "F32",
+      "element_offset": 260,
+      "learned": true,
+      "name": "dense_10_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 3104,
+      "byte_size": 720,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        1064,
+        1784
+      ],
+      "dtype": "F32",
+      "element_offset": 266,
+      "learned": true,
+      "name": "dense_10_weight",
+      "shape": [
+        6,
+        30
+      ]
+    },
+    {
+      "byte_offset": 3824,
+      "byte_size": 100,
+      "canonical_layout": "output",
+      "data_offsets": [
+        1784,
+        1884
+      ],
+      "dtype": "F32",
+      "element_offset": 446,
+      "learned": true,
+      "name": "dense_13_bias",
+      "shape": [
+        25
+      ]
+    },
+    {
+      "byte_offset": 3924,
+      "byte_size": 1200,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        1884,
+        3084
+      ],
+      "dtype": "F32",
+      "element_offset": 471,
+      "learned": true,
+      "name": "dense_13_weight",
+      "shape": [
+        25,
+        12
+      ]
+    },
+    {
+      "byte_offset": 5124,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        3084,
+        3108
+      ],
+      "dtype": "F32",
+      "element_offset": 771,
+      "learned": true,
+      "name": "dense_15_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 5148,
+      "byte_size": 600,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        3108,
+        3708
+      ],
+      "dtype": "F32",
+      "element_offset": 777,
+      "learned": true,
+      "name": "dense_15_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    {
+      "byte_offset": 5748,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        3708,
+        3732
+      ],
+      "dtype": "F32",
+      "element_offset": 927,
+      "learned": true,
+      "name": "dense_17_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 5772,
+      "byte_size": 600,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        3732,
+        4332
+      ],
+      "dtype": "F32",
+      "element_offset": 933,
+      "learned": true,
+      "name": "dense_17_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    {
+      "byte_offset": 6372,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        4332,
+        4356
+      ],
+      "dtype": "F32",
+      "element_offset": 1083,
+      "learned": true,
+      "name": "dense_20_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 6396,
+      "byte_size": 600,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        4356,
+        4956
+      ],
+      "dtype": "F32",
+      "element_offset": 1089,
+      "learned": true,
+      "name": "dense_20_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    {
+      "byte_offset": 6996,
+      "byte_size": 48,
+      "canonical_layout": "output",
+      "data_offsets": [
+        4956,
+        5004
+      ],
+      "dtype": "F32",
+      "element_offset": 1239,
+      "learned": true,
+      "name": "dense_25_bias",
+      "shape": [
+        12
+      ]
+    },
+    {
+      "byte_offset": 7044,
+      "byte_size": 288,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        5004,
+        5292
+      ],
+      "dtype": "F32",
+      "element_offset": 1251,
+      "learned": true,
+      "name": "dense_25_weight",
+      "shape": [
+        12,
+        6
+      ]
+    },
+    {
+      "byte_offset": 7332,
+      "byte_size": 16,
+      "canonical_layout": "output",
+      "data_offsets": [
+        5292,
+        5308
+      ],
+      "dtype": "F32",
+      "element_offset": 1323,
+      "learned": true,
+      "name": "dense_27_bias",
+      "shape": [
+        4
+      ]
+    },
+    {
+      "byte_offset": 7348,
+      "byte_size": 192,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        5308,
+        5500
+      ],
+      "dtype": "F32",
+      "element_offset": 1327,
+      "learned": true,
+      "name": "dense_27_weight",
+      "shape": [
+        4,
+        12
+      ]
+    },
+    {
+      "byte_offset": 7540,
+      "byte_size": 40,
+      "canonical_layout": "output",
+      "data_offsets": [
+        5500,
+        5540
+      ],
+      "dtype": "F32",
+      "element_offset": 1375,
+      "learned": true,
+      "name": "dense_2_bias",
+      "shape": [
+        10
+      ]
+    },
+    {
+      "byte_offset": 7580,
+      "byte_size": 800,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        5540,
+        6340
+      ],
+      "dtype": "F32",
+      "element_offset": 1385,
+      "learned": true,
+      "name": "dense_2_weight",
+      "shape": [
+        10,
+        20
+      ]
+    },
+    {
+      "byte_offset": 8380,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        6340,
+        6364
+      ],
+      "dtype": "F32",
+      "element_offset": 1585,
+      "learned": true,
+      "name": "dense_4_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 8404,
+      "byte_size": 240,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        6364,
+        6604
+      ],
+      "dtype": "F32",
+      "element_offset": 1591,
+      "learned": true,
+      "name": "dense_4_weight",
+      "shape": [
+        6,
+        10
+      ]
+    },
+    {
+      "byte_offset": 8644,
+      "byte_size": 120,
+      "canonical_layout": "output",
+      "data_offsets": [
+        6604,
+        6724
+      ],
+      "dtype": "F32",
+      "element_offset": 1651,
+      "learned": true,
+      "name": "dense_6_bias",
+      "shape": [
+        30
+      ]
+    },
+    {
+      "byte_offset": 8764,
+      "byte_size": 1440,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        6724,
+        8164
+      ],
+      "dtype": "F32",
+      "element_offset": 1681,
+      "learned": true,
+      "name": "dense_6_weight",
+      "shape": [
+        30,
+        12
+      ]
+    },
+    {
+      "byte_offset": 10204,
+      "byte_size": 24,
+      "canonical_layout": "output",
+      "data_offsets": [
+        8164,
+        8188
+      ],
+      "dtype": "F32",
+      "element_offset": 2041,
+      "learned": true,
+      "name": "dense_8_bias",
+      "shape": [
+        6
+      ]
+    },
+    {
+      "byte_offset": 10228,
+      "byte_size": 720,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        8188,
+        8908
+      ],
+      "dtype": "F32",
+      "element_offset": 2047,
+      "learned": true,
+      "name": "dense_8_weight",
+      "shape": [
+        6,
+        30
+      ]
+    }
+  ]
+}

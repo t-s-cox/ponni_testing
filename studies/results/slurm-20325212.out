@@ -1,0 +1,1349 @@
+job 20325212 on node0399.palmetto.clemson.edu, Fri Nov 13 06:17:30 EST 2026
+NVIDIA A100 80GB PCIe, 580.178.04, 81920 MiB
+Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads
+levels batches to 2^22, xor to 2^24, mnist to 2^20, about 0.1 s per trial
+torch 2.14.0+cu126 cuda 12.6
+=== compile the workspace-levels test network at levels 1-5, and write the float64 references
+W1113 06:17:50.763000 2043767 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1113 06:17:50.764000 2043767 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1113 06:17:50.764000 2043767 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1113 06:17:50.764000 2043767 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Check the ONNX model...
+[torch.onnx] Check the ONNX model... ✅
+[torch.onnx] Execute the model with ONNX Runtime...
+[torch.onnx] Execute the model with ONNX Runtime... ✅
+[torch.onnx] Verify output accuracy...
+[torch.onnx] Verify output accuracy... ✅
+level 1: 66 floats per sample, 0 extra multiply-adds
+level 2: 66 floats per sample, 0 extra multiply-adds
+level 3: 63 floats per sample, 0 extra multiply-adds
+level 4: 61 floats per sample, 360 extra multiply-adds
+level 5: 36 floats per sample, 960 extra multiply-adds
+xor: 16 patterns, float64 reference gets 16/16, smallest |logit| 8.855
+mnist: 10000 test images, float64 reference accuracy 0.9773
+=== cmake -S /home/tscox/fem-surrogate/examples/studies -B /home/tscox/fem-surrogate/examples/studies/build-a100-gpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos/bin/nvcc_wrapper -DSTUDIES_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_CUDA=ON -DKokkos_ARCH_AMPERE80=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using NVIDIA version 12.3.52)
+-- Using -std=c++20 for C++20 standard as feature
+-- Built-in Execution Spaces:
+--     Device Parallel: Kokkos::Cuda
+--     Host Parallel: NoTypeDefined
+--       Host Serial: SERIAL
+-- 
+-- Architectures:
+--  AMPERE80
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: SERIAL;CUDA
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (9.1s)
+-- Generating done (2.4s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/studies/build-a100-gpu
+=== cmake --build /home/tscox/fem-surrogate/examples/studies/build-a100-gpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[ 61%] Built target impl_git_version
+[ 64%] Built target kokkoscore
+[ 76%] Built target kokkosalgorithms
+[ 76%] Built target kokkossimd
+[ 82%] Built target kokkoscontainers
+[ 91%] Building CXX object CMakeFiles/bench_levels.dir/bench_levels.cpp.o
+[ 91%] Building CXX object CMakeFiles/bench_precision_xor.dir/bench_precision_xor.cpp.o
+[ 91%] Building CXX object CMakeFiles/bench_precision_mnist.dir/bench_precision_mnist.cpp.o
+[ 94%] Linking CXX executable bench_precision_xor
+[ 94%] Built target bench_precision_xor
+[ 97%] Linking CXX executable bench_precision_mnist
+[ 97%] Built target bench_precision_mnist
+[100%] Linking CXX executable bench_levels
+[100%] Built target bench_levels
+=== cmake -S /home/tscox/fem-surrogate/examples/studies -B /home/tscox/fem-surrogate/examples/studies/build-a100-cpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DSTUDIES_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_OPENMP=ON -DKokkos_ARCH_NATIVE=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using GNU version 12.3.0)
+-- Using -std=c++20 for C++20 standard as feature
+-- SIMD: AVX512 detected
+-- Built-in Execution Spaces:
+--     Device Parallel: NoTypeDefined
+--     Host Parallel: Kokkos::OpenMP
+--       Host Serial: NONE
+-- 
+-- Architectures:
+--  NATIVE
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: OPENMP
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (2.0s)
+-- Generating done (2.5s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/studies/build-a100-cpu
+=== cmake --build /home/tscox/fem-surrogate/examples/studies/build-a100-cpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[  9%] Built target impl_git_version
+[ 62%] Built target kokkoscore
+[ 68%] Built target kokkosalgorithms
+[ 81%] Built target kokkoscontainers
+[ 81%] Built target kokkossimd
+[ 90%] Building CXX object CMakeFiles/bench_levels.dir/bench_levels.cpp.o
+[ 90%] Building CXX object CMakeFiles/bench_precision_xor.dir/bench_precision_xor.cpp.o
+[ 90%] Building CXX object CMakeFiles/bench_precision_mnist.dir/bench_precision_mnist.cpp.o
+[ 93%] Linking CXX executable bench_precision_xor
+[ 93%] Built target bench_precision_xor
+[ 96%] Linking CXX executable bench_precision_mnist
+[ 96%] Built target bench_precision_mnist
+[100%] Linking CXX executable bench_levels
+[100%] Built target bench_levels
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/studies/kernel_resources.py /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_levels levels --output /home/tscox/fem-surrogate/examples/studies/results/20325212/resources_levels.csv
+level 1: 80 registers, 0 bytes of stack per thread
+level 2: 80 registers, 0 bytes of stack per thread
+level 3: 96 registers, 0 bytes of stack per thread
+level 4: 56 registers, 248 bytes of stack per thread
+level 5: 71 registers, 0 bytes of stack per thread
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/studies/kernel_resources.py /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_precision_xor xor --output /home/tscox/fem-surrogate/examples/studies/results/20325212/resources_xor.csv
+fp64 infer_batch: 32 registers, 0 bytes of stack per thread
+fp32 infer_batch: 32 registers, 0 bytes of stack per thread
+fp16 infer_batch_half2: 28 registers, 0 bytes of stack per thread
+fp64 automaton infer_one: 39 registers, 0 bytes of stack per thread
+fp32 automaton infer_one: 32 registers, 0 bytes of stack per thread
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/studies/kernel_resources.py /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_precision_mnist mnist --output /home/tscox/fem-surrogate/examples/studies/results/20325212/resources_mnist.csv
+fp64 infer_batch: 48 registers, 6272 bytes of stack per thread
+fp32 infer_batch: 34 registers, 3136 bytes of stack per thread
+fp16 infer_batch_half2: 40 registers, 3136 bytes of stack per thread
+fp64 classify infer_one: 56 registers, 6352 bytes of stack per thread
+fp32 classify infer_one: 47 registers, 3176 bytes of stack per thread
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_levels --max-log2 22 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/studies/results/20325212/levels_gpu.csv
+execution space: Cuda (gpu)
+level 1  gpu  batch         1   39351.001 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch         1   39761.413 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch         1   37086.011 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch         1   41349.427 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch         1   47534.135 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch         2   19897.593 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch         2   20095.629 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch         2   18782.831 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch         2   20764.917 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch         2   23761.975 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch         4   10160.032 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch         4   10228.170 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch         4    9566.005 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch         4   10503.079 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch         4   11904.750 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch         8    5109.769 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch         8    5172.938 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch         8    4830.611 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch         8    5253.096 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch         8    5979.177 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch        16    2612.941 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch        16    2626.620 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch        16    2472.223 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch        16    2655.716 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch        16    2986.878 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch        32    1300.115 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch        32    1312.863 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch        32    1236.305 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch        32    1328.043 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch        32    1487.936 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch        64     642.671 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch        64     648.827 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch        64     611.333 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch        64     659.927 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch        64     742.521 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch       128     320.808 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch       128     322.791 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch       128     305.686 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch       128     333.480 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch       128     373.292 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch       256     162.558 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch       256     164.792 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch       256     154.666 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch       256     169.348 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch       256     188.565 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch       512      81.646 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch       512      82.568 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch       512      77.722 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch       512      84.692 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch       512      94.226 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch      1024      41.559 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch      1024      41.882 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch      1024      39.491 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch      1024      43.395 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch      1024      48.410 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch      2048      21.423 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch      2048      21.663 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch      2048      20.301 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch      2048      22.188 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch      2048      24.613 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch      4096      10.757 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch      4096      10.862 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch      4096      10.214 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch      4096      11.230 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch      4096      12.428 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch      8192       5.403 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch      8192       5.456 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch      8192       5.136 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch      8192       5.600 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch      8192       6.212 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch     16384       2.829 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch     16384       2.856 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch     16384       2.695 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch     16384       2.949 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch     16384       3.276 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch     32768       1.504 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch     32768       1.511 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch     32768       1.458 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch     32768       1.527 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch     32768       1.707 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch     65536       1.018 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch     65536       1.025 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch     65536       0.996 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch     65536       1.001 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch     65536       1.150 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch    131072       0.913 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch    131072       0.922 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch    131072       0.882 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch    131072       0.965 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch    131072       1.009 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch    262144       0.815 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch    262144       0.814 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch    262144       0.788 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch    262144       0.785 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch    262144       0.909 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch    524288       0.793 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch    524288       0.782 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch    524288       0.771 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch    524288       0.760 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch    524288       0.891 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch   1048576       0.776 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch   1048576       0.768 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch   1048576       0.753 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch   1048576       0.747 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch   1048576       0.874 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch   2097152       0.786 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch   2097152       0.761 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch   2097152       0.744 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch   2097152       0.739 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch   2097152       0.867 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 1  gpu  batch   4194304       0.789 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  gpu  batch   4194304       0.756 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  gpu  batch   4194304       0.742 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  gpu  batch   4194304       0.740 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 5  gpu  batch   4194304       0.865 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212/levels_gpu.csv
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_precision_xor --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+execution space: Cuda (gpu)
+accuracy   ponni infer_batch        fp64  gpu  16/16 correct  max |logit error| 3.553e-15
+accuracy   ponni infer_batch        fp32  gpu  16/16 correct  max |logit error| 1.899e-06
+accuracy   ponni infer_batch_half2  fp16  gpu  16/16 correct  max |logit error| 1.378e-02
+inference  ponni infer_batch        fp64  gpu  batch         1    6100.247 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch         2    3208.628 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch         4    1597.234 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch         8     793.975 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch        16     396.989 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch        32     198.502 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch        64     104.187 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch       128      52.041 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch       256      26.001 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch       512      13.021 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch      1024       6.449 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch      2048       3.379 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch      4096       1.674 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch      8192       0.838 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch     16384       0.454 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch     32768       0.234 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch     65536       0.137 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch    131072       0.101 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch    262144       0.081 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch    524288       0.069 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch   1048576       0.069 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch   2097152       0.066 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch   4194304       0.064 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch   8388608       0.064 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  gpu  batch  16777216       0.063 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch         1    3628.266 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch         2    1794.284 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch         4     897.287 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch         8     448.200 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch        16     224.089 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch        32     112.391 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch        64      56.108 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch       128      28.014 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch       256      14.010 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch       512       7.005 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch      1024       3.502 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch      2048       1.818 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch      4096       0.953 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch      8192       0.478 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch     16384       0.254 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch     32768       0.125 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch     65536       0.071 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch    131072       0.045 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch    262144       0.031 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch    524288       0.023 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch   1048576       0.020 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch   2097152       0.021 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch   4194304       0.020 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch   8388608       0.019 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  gpu  batch  16777216       0.019 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch         1    5216.549 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch         2    2565.613 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch         4    1271.819 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch         8     635.924 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        16     317.918 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        32     165.417 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        64      84.604 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       128      42.340 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       256      21.139 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       512      10.440 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      1024       5.223 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      2048       2.612 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      4096       1.303 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      8192       0.652 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     16384       0.345 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     32768       0.177 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     65536       0.090 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    131072       0.050 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    262144       0.033 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    524288       0.024 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   1048576       0.019 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   2097152       0.019 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   4194304       0.017 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   8388608       0.017 ns/sample  wrong 0
+inference  ponni infer_batch_half2  fp16  gpu  batch  16777216       0.016 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch         1    6480.507 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch         4    1586.198 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch         9     740.808 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch        16     416.748 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch        36     178.060 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch        64     104.418 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch       121      54.520 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch       256      26.102 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch       529      12.472 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch      1024       6.649 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch      2025       3.382 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch      4096       1.735 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch      8281       0.850 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch     16384       0.451 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch     32761       0.236 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch     65536       0.133 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch    131044       0.097 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch    262144       0.078 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch    524176       0.070 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch   1048576       0.065 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch   2096704       0.063 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch   4194304       0.063 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch   8386816       0.062 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  gpu  batch  16777216       0.062 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch         1    4037.753 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch         4    1000.581 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch         9     449.899 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch        16     251.072 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch        36     107.954 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch        64      61.129 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch       121      34.268 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch       256      16.198 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch       529       7.839 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch      1024       4.049 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch      2025       2.018 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch      4096       0.997 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch      8281       0.494 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch     16384       0.265 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch     32761       0.143 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch     65536       0.075 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch    131044       0.045 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch    262144       0.033 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch    524176       0.026 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch   1048576       0.022 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch   2096704       0.021 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch   4194304       0.020 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch   8386816       0.020 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  gpu  batch  16777216       0.020 ns/sample  wrong 0
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-gpu/bench_precision_mnist --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+execution space: Cuda (gpu)
+accuracy   ponni infer_batch        fp64  gpu  test accuracy 0.9773  differs from fp64 0  max |logit error| 1.776e-14
+accuracy   ponni infer_batch        fp32  gpu  test accuracy 0.9773  differs from fp64 0  max |logit error| 1.364e-05
+accuracy   ponni infer_batch_half2  fp16  gpu  test accuracy 0.9773  differs from fp64 0  max |logit error| 1.157e-01
+inference  ponni infer_batch        fp64  gpu  batch        1   7634519.846 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch        2   3816344.893 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch        4   1908488.625 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch        8    954258.839 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch       16    478837.344 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch       32    241998.202 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch       64    122306.139 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch      128     61202.216 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch      256     30606.780 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch      512     15622.572 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch     1024      8133.019 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch     2048      4291.833 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch     4096      5740.026 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch     8192      2996.465 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch    10000      2475.498 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch    16384      1599.098 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch    32768       881.086 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch    65536       559.851 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch   131072       483.950 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch   262144       482.105 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch   524288       482.876 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  gpu  batch  1048576       486.766 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch        1   3068208.250 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch        2   1535148.167 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch        4    767950.311 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch        8    383034.576 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch       16    194006.930 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch       32     97229.789 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch       64     81798.603 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch      128     65350.715 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch      256     32674.950 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch      512     16566.615 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch     1024      8644.701 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch     2048      4485.789 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch     4096      2817.686 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch     8192      2610.306 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch    10000      2282.763 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch    16384      1500.323 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch    32768       798.459 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch    65536       441.382 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch   131072       280.520 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch   262144       283.921 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch   524288       291.077 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  gpu  batch  1048576       270.130 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        1   2033958.979 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        2   1018886.663 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        4    509563.612 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch        8    254335.176 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       16    126582.150 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       32     64623.812 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch       64     32353.124 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      128     44939.074 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      256     22544.245 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch      512     11273.109 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     1024      5708.824 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     2048      2989.183 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     4096      1561.292 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch     8192       994.924 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    10000       919.936 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    16384       951.642 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    32768       553.486 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch    65536       301.365 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   131072       175.431 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   262144       129.156 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch   524288       130.749 ns/image  differs from fp64 0
+inference  ponni infer_batch_half2  fp16  gpu  batch  1048576       135.867 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch        1   7612446.538 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch        2   3815047.500 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch        4   1910298.536 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch        8    957119.250 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch       16    481797.192 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch       32    245024.654 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch       64    122565.745 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch      128     61408.192 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch      256     30712.352 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch      512     15576.386 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch     1024      8157.939 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch     2048      4254.315 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch     4096      3208.627 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch     8192      2960.568 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch    10000      2440.157 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch    16384      1565.774 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch    32768       863.557 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch    65536       554.572 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch   131072       656.502 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch   262144       561.046 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch   524288       512.181 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  gpu  batch  1048576       491.989 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch        1   1826041.759 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch        2    921231.278 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch        4    463434.431 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch        8    233697.928 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch       16    118340.600 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch       32     60574.977 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch       64     53736.762 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch      128     27027.915 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch      256     13517.617 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch      512      6857.915 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch     1024      3571.928 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch     2048      1851.843 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch     4096       944.148 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch     8192       929.399 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch    10000       936.026 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch    16384       650.643 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch    32768       379.956 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch    65536       264.823 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch   131072       248.992 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch   262144       248.329 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch   524288       249.119 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  gpu  batch  1048576       251.237 ns/image  differs from fp64 0
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-cpu/bench_levels --max-log2 22 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/studies/results/20325212/levels_cpu.csv
+execution space: OpenMP (cpu)
+level 1  cpu  batch         1    4998.979 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch         1    5020.567 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch         1    5048.603 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch         1    5632.470 ns/sample  vs level 1: max |diff| 1.49e-08, 1 values differ
+level 5  cpu  batch         1    6613.917 ns/sample  vs level 1: max |diff| 7.45e-09, 1 values differ
+level 1  cpu  batch         2    2703.780 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch         2    2713.545 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch         2    2714.097 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch         2    2979.300 ns/sample  vs level 1: max |diff| 1.49e-08, 4 values differ
+level 5  cpu  batch         2    3473.206 ns/sample  vs level 1: max |diff| 5.96e-08, 5 values differ
+level 1  cpu  batch         4    1398.949 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch         4    1400.074 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch         4    1408.451 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch         4    1540.106 ns/sample  vs level 1: max |diff| 2.98e-08, 10 values differ
+level 5  cpu  batch         4    1778.068 ns/sample  vs level 1: max |diff| 5.96e-08, 12 values differ
+level 1  cpu  batch         8     739.961 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch         8     742.772 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch         8     738.010 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch         8     808.453 ns/sample  vs level 1: max |diff| 2.98e-08, 21 values differ
+level 5  cpu  batch         8     935.406 ns/sample  vs level 1: max |diff| 5.96e-08, 26 values differ
+level 1  cpu  batch        16     427.963 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch        16     424.369 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch        16     431.205 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch        16     461.414 ns/sample  vs level 1: max |diff| 3.91e-08, 44 values differ
+level 5  cpu  batch        16     528.752 ns/sample  vs level 1: max |diff| 5.96e-08, 48 values differ
+level 1  cpu  batch        32     301.440 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch        32     303.090 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch        32     306.371 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch        32     341.130 ns/sample  vs level 1: max |diff| 5.96e-08, 87 values differ
+level 5  cpu  batch        32     405.382 ns/sample  vs level 1: max |diff| 6.71e-08, 90 values differ
+level 1  cpu  batch        64     226.489 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch        64     227.008 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch        64     228.997 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch        64     266.864 ns/sample  vs level 1: max |diff| 5.96e-08, 174 values differ
+level 5  cpu  batch        64     328.636 ns/sample  vs level 1: max |diff| 8.94e-08, 183 values differ
+level 1  cpu  batch       128     179.443 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch       128     180.533 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch       128     181.022 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch       128     212.699 ns/sample  vs level 1: max |diff| 1.04e-07, 352 values differ
+level 5  cpu  batch       128     267.906 ns/sample  vs level 1: max |diff| 8.94e-08, 386 values differ
+level 1  cpu  batch       256     158.592 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch       256     158.218 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch       256     160.866 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch       256     188.489 ns/sample  vs level 1: max |diff| 1.04e-07, 663 values differ
+level 5  cpu  batch       256     241.357 ns/sample  vs level 1: max |diff| 1.34e-07, 778 values differ
+level 1  cpu  batch       512     159.504 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch       512     154.431 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch       512     154.588 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch       512     184.573 ns/sample  vs level 1: max |diff| 1.04e-07, 1340 values differ
+level 5  cpu  batch       512     250.379 ns/sample  vs level 1: max |diff| 1.34e-07, 1529 values differ
+level 1  cpu  batch      1024     173.908 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch      1024     173.483 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch      1024     174.752 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch      1024     209.844 ns/sample  vs level 1: max |diff| 1.19e-07, 2677 values differ
+level 5  cpu  batch      1024     275.853 ns/sample  vs level 1: max |diff| 1.49e-07, 3065 values differ
+level 1  cpu  batch      2048     190.957 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch      2048     190.316 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch      2048     191.427 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch      2048     221.432 ns/sample  vs level 1: max |diff| 1.19e-07, 5395 values differ
+level 5  cpu  batch      2048     287.649 ns/sample  vs level 1: max |diff| 1.49e-07, 6064 values differ
+level 1  cpu  batch      4096     198.581 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch      4096     198.075 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch      4096     199.176 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch      4096     228.147 ns/sample  vs level 1: max |diff| 1.79e-07, 10751 values differ
+level 5  cpu  batch      4096     292.552 ns/sample  vs level 1: max |diff| 1.49e-07, 12101 values differ
+level 1  cpu  batch      8192     202.241 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch      8192     201.901 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch      8192     202.818 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch      8192     231.720 ns/sample  vs level 1: max |diff| 1.79e-07, 21498 values differ
+level 5  cpu  batch      8192     295.213 ns/sample  vs level 1: max |diff| 1.79e-07, 24276 values differ
+level 1  cpu  batch     16384     203.218 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch     16384     203.074 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch     16384     205.497 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch     16384     231.854 ns/sample  vs level 1: max |diff| 1.79e-07, 43024 values differ
+level 5  cpu  batch     16384     294.682 ns/sample  vs level 1: max |diff| 1.79e-07, 48587 values differ
+level 1  cpu  batch     32768     203.148 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch     32768     203.184 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch     32768     203.846 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch     32768     231.803 ns/sample  vs level 1: max |diff| 1.79e-07, 86289 values differ
+level 5  cpu  batch     32768     293.940 ns/sample  vs level 1: max |diff| 1.79e-07, 97342 values differ
+level 1  cpu  batch     65536     203.963 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch     65536     204.918 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch     65536     203.630 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch     65536     231.388 ns/sample  vs level 1: max |diff| 1.79e-07, 172408 values differ
+level 5  cpu  batch     65536     293.594 ns/sample  vs level 1: max |diff| 2.09e-07, 194584 values differ
+level 1  cpu  batch    131072     203.614 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch    131072     202.658 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch    131072     203.955 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch    131072     231.385 ns/sample  vs level 1: max |diff| 1.79e-07, 344791 values differ
+level 5  cpu  batch    131072     293.831 ns/sample  vs level 1: max |diff| 2.09e-07, 388780 values differ
+level 1  cpu  batch    262144     202.855 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch    262144     202.670 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch    262144     203.657 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch    262144     231.341 ns/sample  vs level 1: max |diff| 1.79e-07, 688849 values differ
+level 5  cpu  batch    262144     293.851 ns/sample  vs level 1: max |diff| 2.38e-07, 778079 values differ
+level 1  cpu  batch    524288     202.954 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch    524288     202.253 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch    524288     203.626 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch    524288     231.369 ns/sample  vs level 1: max |diff| 2.38e-07, 1377599 values differ
+level 5  cpu  batch    524288     293.695 ns/sample  vs level 1: max |diff| 2.38e-07, 1556263 values differ
+level 1  cpu  batch   1048576     202.775 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch   1048576     202.697 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch   1048576     203.882 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch   1048576     231.400 ns/sample  vs level 1: max |diff| 2.38e-07, 2754255 values differ
+level 5  cpu  batch   1048576     293.745 ns/sample  vs level 1: max |diff| 2.38e-07, 3110895 values differ
+level 1  cpu  batch   2097152     203.085 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch   2097152     202.926 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch   2097152     203.892 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch   2097152     231.691 ns/sample  vs level 1: max |diff| 2.38e-07, 5506363 values differ
+level 5  cpu  batch   2097152     293.825 ns/sample  vs level 1: max |diff| 2.38e-07, 6220881 values differ
+level 1  cpu  batch   4194304     202.992 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 2  cpu  batch   4194304     202.833 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 3  cpu  batch   4194304     203.752 ns/sample  vs level 1: max |diff| 0.00e+00, 0 values differ
+level 4  cpu  batch   4194304     231.460 ns/sample  vs level 1: max |diff| 2.38e-07, 11009125 values differ
+level 5  cpu  batch   4194304     293.671 ns/sample  vs level 1: max |diff| 2.38e-07, 12443940 values differ
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212/levels_cpu.csv
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-cpu/bench_precision_xor --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+execution space: OpenMP (cpu)
+accuracy   ponni infer_batch        fp64  cpu  16/16 correct  max |logit error| 3.553e-15
+accuracy   ponni infer_batch        fp32  cpu  16/16 correct  max |logit error| 1.899e-06
+inference  ponni infer_batch        fp64  cpu  batch         1    3452.466 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch         2    1727.662 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch         4     868.381 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch         8     444.051 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch        16     233.145 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch        32     122.775 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch        64      66.694 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch       128      35.086 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch       256      21.160 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch       512      14.352 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch      1024      10.997 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch      2048       9.344 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch      4096       8.552 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch      8192       8.224 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch     16384       8.124 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch     32768       8.094 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch     65536       8.093 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch    131072       8.101 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch    262144       8.084 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch    524288       8.090 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch   1048576       8.088 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch   2097152       8.089 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch   4194304       8.083 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch   8388608       8.082 ns/sample  wrong 0
+inference  ponni infer_batch        fp64  cpu  batch  16777216       8.083 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch         1    3478.028 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch         2    1742.298 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch         4     876.404 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch         8     447.374 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch        16     240.682 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch        32     127.371 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch        64      66.754 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch       128      35.845 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch       256      21.337 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch       512      14.260 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch      1024      10.800 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch      2048       9.151 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch      4096       8.363 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch      8192       8.020 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch     16384       7.958 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch     32768       7.897 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch     65536       7.871 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch    131072       7.867 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch    262144       7.860 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch    524288       7.858 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch   1048576       7.842 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch   2097152       7.842 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch   4194304       7.849 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch   8388608       7.843 ns/sample  wrong 0
+inference  ponni infer_batch        fp32  cpu  batch  16777216       7.837 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch         1    3414.731 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch         4     872.005 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch         9     390.480 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch        16     236.258 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch        36     115.977 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch        64      75.600 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch       121      45.311 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch       256      24.450 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch       529      14.921 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch      1024      11.512 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch      2025       9.827 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch      4096       9.004 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch      8281       8.685 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch     16384       8.579 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch     32761       8.553 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch     65536       8.537 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch    131044       8.542 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch    262144       8.534 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch    524176       8.530 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch   1048576       8.524 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch   2096704       8.520 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch   4194304       8.517 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch   8386816       8.512 ns/sample  wrong 0
+automaton  ponni infer_one          fp64  cpu  batch  16777216       8.522 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch         1    3416.139 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch         4     871.250 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch         9     388.973 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch        16     234.789 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch        36     116.012 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch        64      69.476 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch       121      41.478 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch       256      22.760 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch       529      14.460 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch      1024      11.241 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch      2025       9.635 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch      4096       8.781 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch      8281       8.447 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch     16384       8.316 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch     32761       8.277 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch     65536       8.264 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch    131044       8.255 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch    262144       8.256 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch    524176       8.245 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch   1048576       8.235 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch   2096704       8.234 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch   4194304       8.233 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch   8386816       8.230 ns/sample  wrong 0
+automaton  ponni infer_one          fp32  cpu  batch  16777216       8.232 ns/sample  wrong 0
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212
+=== /home/tscox/fem-surrogate/examples/studies/build-a100-cpu/bench_precision_mnist --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+execution space: OpenMP (cpu)
+accuracy   ponni infer_batch        fp64  cpu  test accuracy 0.9773  differs from fp64 0  max |logit error| 2.132e-14
+accuracy   ponni infer_batch        fp32  cpu  test accuracy 0.9773  differs from fp64 0  max |logit error| 1.364e-05
+inference  ponni infer_batch        fp64  cpu  batch        1    116214.000 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch        2     59026.806 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch        4     29456.984 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch        8     14890.102 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch       16      7421.920 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch       32      7365.564 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch       64      7240.435 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch      128      6346.774 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch      256      5900.101 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch      512      5909.794 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch     1024      5908.167 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch     2048      5846.305 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch     4096      5820.060 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch     8192      5988.271 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch    10000      5779.169 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch    16384      6147.181 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch    32768      6206.834 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch    65536      6172.614 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch   131072      6136.478 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch   262144      6142.316 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch   524288      6121.889 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp64  cpu  batch  1048576      6053.327 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch        1    116545.798 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch        2     58764.797 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch        4     29398.134 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch        8     14724.933 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch       16      7454.285 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch       32      7306.565 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch       64      7241.601 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch      128      6394.606 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch      256      5858.416 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch      512      5902.038 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch     1024      5924.845 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch     2048      5871.924 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch     4096      5850.827 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch     8192      5836.651 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch    10000      5759.289 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch    16384      5882.083 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch    32768      6121.407 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch    65536      6184.952 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch   131072      6131.221 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch   262144      6121.156 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch   524288      6109.424 ns/image  differs from fp64 0
+inference  ponni infer_batch        fp32  cpu  batch  1048576      6089.613 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch        1    116618.946 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch        2     59327.159 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch        4     29498.663 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch        8     14778.953 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch       16      7389.283 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch       32      7307.702 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch       64      7255.703 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch      128      6378.612 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch      256      5847.204 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch      512      5837.705 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch     1024      5852.145 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch     2048      5813.819 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch     4096      5812.686 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch     8192      5807.705 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch    10000      5764.881 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch    16384      5830.952 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch    32768      5816.529 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch    65536      5895.300 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch   131072      6184.319 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch   262144      6249.853 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch   524288      6182.131 ns/image  differs from fp64 0
+classify   ponni infer_one          fp64  cpu  batch  1048576      6128.862 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch        1    116937.501 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch        2     58811.977 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch        4     29461.148 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch        8     14774.544 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch       16      7403.968 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch       32      7326.570 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch       64      7285.727 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch      128      6338.484 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch      256      5879.085 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch      512      5868.498 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch     1024      5878.438 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch     2048      5850.335 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch     4096      5860.979 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch     8192      5861.420 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch    10000      5786.337 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch    16384      5857.877 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch    32768      5863.486 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch    65536      6020.178 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch   131072      6227.518 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch   262144      6328.597 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch   524288      6218.481 ns/image  differs from fp64 0
+classify   ponni infer_one          fp32  cpu  batch  1048576      6119.697 ns/image  differs from fp64 0
+results in /home/tscox/fem-surrogate/examples/studies/results/20325212
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network xor --device cpu --precision fp64 --threads 20 --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+accuracy: 16/16 correct, 0 differ from fp64, max |logit error| 3.553e-15
+inference  pytorch eager  fp64  cpu  batch         1     18357.316 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         2      9391.064 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         4      4886.899 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         8      2413.540 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        16      1538.914 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        32       782.088 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        64       400.067 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       128       203.340 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       256       109.774 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       512        60.930 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      1024        35.679 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      2048        23.437 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      4096        16.336 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      8192        11.180 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     16384         5.122 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     32768        16.318 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     65536         2.130 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    131072         8.251 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    262144         1.511 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    524288         4.845 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch   1048576         5.686 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch   2097152         6.008 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch   4194304         5.763 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch   8388608         5.561 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch  16777216         5.575 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch         1     55702.342 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch         4     14377.508 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch         9      6511.017 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch        16      4157.338 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch        36      1773.422 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch        64      1065.094 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch       121       569.708 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch       256       279.538 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch       529       142.889 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch      1024        82.147 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch      2025        49.371 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch      4096        32.779 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch      8281        20.404 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch     16384        12.437 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch     32761         8.733 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch     65536         5.367 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch    131044         3.193 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch    262144         7.778 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch    524176         5.363 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch   1048576         6.620 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch   2096704         7.243 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch   4194304         6.934 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch   8386816         6.908 ns/sample  wrong 0
+automaton  pytorch eager  fp64  cpu  batch  16777216         7.052 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network xor --device cpu --precision fp32 --threads 20 --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+accuracy: 16/16 correct, 0 differ from fp64, max |logit error| 1.162e-06
+inference  pytorch eager  fp32  cpu  batch         1     18503.048 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         2      9591.207 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         4      4806.370 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         8      2432.697 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        16      1508.940 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        32       795.865 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        64       410.497 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       128       215.688 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       256       115.281 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       512        65.793 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      1024        41.533 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      2048        29.557 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      4096        23.404 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      8192        11.791 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     16384         4.380 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     32768         2.511 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     65536         1.676 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    131072         6.483 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    262144         4.430 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    524288         3.557 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch   1048576         3.192 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch   2097152         3.010 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch   4194304         3.031 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch   8388608         3.100 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch  16777216         2.939 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch         1     53897.479 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch         4     13462.176 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch         9      6262.911 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch        16      3915.111 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch        36      1812.699 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch        64      1047.355 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch       121       556.656 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch       256       277.423 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch       529       144.377 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch      1024        88.833 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch      2025        53.426 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch      4096        36.814 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch      8281        20.506 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch     16384        12.001 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch     32761         8.377 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch     65536         5.407 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch    131044         3.206 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch    262144         2.155 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch    524176         3.644 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch   1048576         3.736 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch   2096704         3.492 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch   4194304         4.019 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch   8386816         3.746 ns/sample  wrong 0
+automaton  pytorch eager  fp32  cpu  batch  16777216         4.046 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network xor --device cuda --precision fp64 --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:34:55 2049462:2049462 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:34:55 2049462:2049462 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp64 forward pass (batch 65536), tensor cores: yes
+    std::enable_if<true, void>::type internal::gemvx::kernel<int, int, double, double, double, double, true, true, true, false, 7, false, cublas
+    void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&):
+    void at::native::vectorized_elementwise_kernel<2, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{
+    void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_32x64_16x4_tn_align1::Params)
+accuracy: 16/16 correct, 0 differ from fp64, max |logit error| 3.553e-15
+inference  pytorch eager  fp64  gpu  batch         1     44058.299 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         2     21391.416 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         4     10693.544 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         8      5351.218 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        16      2702.279 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        32      1408.784 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        64       711.643 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       128       353.372 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       256       177.979 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       512        89.015 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      1024        44.118 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      2048        22.235 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      4096        11.111 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      8192         5.542 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     16384         2.773 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     32768         1.386 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     65536         0.694 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    131072         0.630 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    262144         0.560 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    524288         0.574 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch   1048576         0.549 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch   2097152         0.538 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch   4194304         0.533 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch   8388608         0.529 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch  16777216         0.527 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch         1    126343.513 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch         4     31121.506 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch         9     13793.761 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch        16      7761.997 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch        36      3530.135 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch        64      1994.228 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch       121      1061.383 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch       256       502.842 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch       529       241.543 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch      1024       125.960 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch      2025        63.619 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch      4096        31.591 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch      8281        15.590 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch     16384         7.930 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch     32761         3.939 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch     65536         1.981 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch    131044         0.991 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch    262144         0.601 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch    524176         0.578 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch   1048576         0.547 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch   2096704         0.526 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch   4194304         0.520 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch   8386816         0.516 ns/sample  wrong 0
+automaton  pytorch eager  fp64  gpu  batch  16777216         0.515 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network xor --device cuda --precision fp32 --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:35:22 2049622:2049622 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:35:22 2049622:2049622 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp32 forward pass (batch 65536), tensor cores: no
+    ampere_sgemm_32x128_tn
+    std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, true, false, 7, false, cubla
+    void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&):
+    void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{
+accuracy: 16/16 correct, 0 differ from fp64, max |logit error| 1.862e-06
+inference  pytorch eager  fp32  gpu  batch         1     44105.535 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         2     21763.463 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         4     10868.319 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         8      5452.614 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        16      2723.593 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        32      1369.397 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        64       690.169 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       128       342.937 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       256       173.043 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       512        86.665 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      1024        43.629 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      2048        21.326 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      4096        10.763 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      8192         5.324 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     16384         2.715 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     32768         1.343 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     65536         1.012 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    131072         0.873 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    262144         0.812 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    524288         0.795 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch   1048576         0.794 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch   2097152         0.789 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch   4194304         0.786 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch   8388608         0.797 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch  16777216         0.261 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch         1    125299.942 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch         4     30820.918 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch         9     13621.659 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch        16      7694.387 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch        36      3426.331 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch        64      1924.998 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch       121      1020.510 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch       256       483.887 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch       529       236.983 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch      1024       122.535 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch      2025        61.701 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch      4096        30.371 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch      8281        15.046 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch     16384         7.627 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch     32761         3.820 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch     65536         1.948 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch    131044         1.116 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch    262144         0.972 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch    524176         0.896 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch   1048576         0.872 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch   2096704         0.857 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch   4194304         0.856 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch   8386816         0.867 ns/sample  wrong 0
+automaton  pytorch eager  fp32  gpu  batch  16777216         0.334 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network xor --device cuda --precision fp16 --max-log2 24 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:35:48 2049813:2049813 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:35:48 2049813:2049813 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp16 forward pass (batch 65536), tensor cores: yes
+    std::enable_if<true, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, true, true, true, false, 7, false, cublasG
+    void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&):
+    void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{
+    void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_32x1_tn_align2>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_
+accuracy: 16/16 correct, 0 differ from fp64, max |logit error| 9.716e-03
+inference  pytorch eager  fp16  gpu  batch         1     44608.351 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         2     23927.104 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         4     11911.037 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         8      5977.628 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        16      2978.471 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        32      1420.998 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        64       711.249 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       128       356.594 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       256       178.810 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       512        89.726 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      1024        45.072 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      2048        22.410 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      4096        11.273 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      8192         5.594 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     16384         2.814 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     32768         1.398 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     65536         0.695 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    131072         0.349 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    262144         0.174 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    524288         0.142 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch   1048576         0.132 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch   2097152         0.135 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch   4194304         0.131 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch   8388608         0.129 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch  16777216         0.128 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch         1    122186.146 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch         4     31480.412 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch         9     13911.337 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch        16      7882.626 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch        36      3430.689 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch        64      1930.109 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch       121      1023.603 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch       256       486.171 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch       529       235.827 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch      1024       121.462 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch      2025        61.716 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch      4096        30.622 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch      8281        15.046 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch     16384         7.621 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch     32761         3.798 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch     65536         1.899 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch    131044         0.955 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch    262144         0.478 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch    524176         0.246 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch   1048576         0.209 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch   2096704         0.202 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch   4194304         0.197 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch   8386816         0.196 ns/sample  wrong 0
+automaton  pytorch eager  fp16  gpu  batch  16777216         0.197 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network mnist --device cpu --precision fp64 --threads 20 --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+accuracy: 9773/10000 correct, 0 differ from fp64, max |logit error| 1.776e-14
+inference  pytorch eager  fp64  cpu  batch         1     24781.262 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         2     12550.958 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         4      8815.272 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch         8      4634.445 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        16      2554.519 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        32      1505.625 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch        64       956.038 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       128       736.408 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       256       624.419 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch       512       413.922 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      1024       262.914 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      2048       204.715 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      4096       195.405 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch      8192       201.985 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     10000       194.553 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     16384       211.978 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     32768       292.285 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch     65536       287.287 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    131072       292.797 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    262144       290.274 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch    524288       290.235 ns/sample  wrong 0
+inference  pytorch eager  fp64  cpu  batch   1048576       288.900 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch         1     41629.777 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch         2     21963.536 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch         4     13913.575 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch         8      7605.234 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch        16      4677.027 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch        32      2945.956 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch        64      1969.574 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch       128      1274.949 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch       256       909.690 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch       512       644.751 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch      1024       441.162 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch      2048       387.539 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch      4096       472.196 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch      8192       648.343 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch     10000       613.139 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch     16384       644.917 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch     32768       692.938 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch     65536       663.139 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch    131072       656.644 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch    262144       654.832 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch    524288       774.275 ns/sample  wrong 0
+classify   pytorch eager  fp64  cpu  batch   1048576      1005.201 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network mnist --device cpu --precision fp32 --threads 20 --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+accuracy: 9773/10000 correct, 0 differ from fp64, max |logit error| 1.050e-05
+inference  pytorch eager  fp32  cpu  batch         1     23055.147 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         2     11335.792 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         4      8744.010 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch         8      4522.708 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        16      2393.046 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        32      1340.737 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch        64       793.872 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       128       597.863 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       256       387.645 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch       512       242.881 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      1024       189.605 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      2048       135.953 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      4096       106.902 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch      8192        86.097 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     10000        86.079 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     16384        94.921 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     32768       108.109 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch     65536       143.611 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    131072       139.411 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    262144       132.376 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch    524288       132.101 ns/sample  wrong 0
+inference  pytorch eager  fp32  cpu  batch   1048576       134.411 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch         1     39710.068 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch         2     19061.054 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch         4     13150.771 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch         8      6907.093 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch        16      3805.185 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch        32      2228.312 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch        64      1355.802 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch       128       903.448 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch       256       573.537 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch       512       379.294 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch      1024       274.199 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch      2048       233.097 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch      4096       179.046 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch      8192       219.539 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch     10000       335.847 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch     16384       321.809 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch     32768       324.060 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch     65536       332.935 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch    131072       331.454 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch    262144       322.986 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch    524288       318.445 ns/sample  wrong 0
+classify   pytorch eager  fp32  cpu  batch   1048576       386.995 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network mnist --device cuda --precision fp64 --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:37:36 2050356:2050356 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:37:36 2050356:2050356 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp64 forward pass (batch 65536), tensor cores: yes
+    Memset (Device)
+    void at::native::vectorized_elementwise_kernel<2, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scala
+    void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_32x64_16x4_tn_align1::Params)
+    void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1::Params)
+accuracy: 9773/10000 correct, 0 differ from fp64, max |logit error| 1.421e-14
+inference  pytorch eager  fp64  gpu  batch         1     38289.968 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         2     21290.793 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         4     10578.959 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch         8      5309.895 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        16      2653.336 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        32      1361.611 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch        64       684.957 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       128       343.561 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       256       171.287 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch       512        80.736 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      1024        42.370 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      2048        23.864 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      4096        18.463 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch      8192        15.878 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     10000        15.375 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     16384        15.435 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     32768        14.906 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch     65536        14.824 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    131072        14.561 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    262144        14.607 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch    524288        14.458 ns/sample  wrong 0
+inference  pytorch eager  fp64  gpu  batch   1048576        14.517 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch         1     78416.165 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch         2     41901.822 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch         4     21233.307 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch         8     10578.650 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch        16      5345.731 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch        32      2679.868 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch        64      1343.521 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch       128       673.573 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch       256       338.213 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch       512       162.525 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch      1024        83.455 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch      2048        42.636 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch      4096        33.951 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch      8192        31.011 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch     10000        30.288 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch     16384        29.223 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch     32768        27.916 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch     65536        27.316 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch    131072        26.960 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch    262144        26.765 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch    524288        26.832 ns/sample  wrong 0
+classify   pytorch eager  fp64  gpu  batch   1048576        26.937 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network mnist --device cuda --precision fp32 --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:38:01 2050411:2050411 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:38:01 2050411:2050411 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp32 forward pass (batch 65536), tensor cores: no
+    ampere_sgemm_32x128_tn
+    void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scala
+accuracy: 9773/10000 correct, 0 differ from fp64, max |logit error| 9.875e-06
+inference  pytorch eager  fp32  gpu  batch         1     37701.618 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         2     19068.496 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         4      9506.628 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch         8      4806.151 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        16      2390.289 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        32      1298.464 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch        64       653.151 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       128       323.041 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       256       161.644 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch       512        81.259 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      1024        41.593 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      2048        27.732 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      4096        22.697 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch      8192        19.696 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     10000        17.146 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     16384        16.642 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     32768        15.054 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch     65536        14.588 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    131072        12.884 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    262144        12.763 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch    524288        12.942 ns/sample  wrong 0
+inference  pytorch eager  fp32  gpu  batch   1048576        12.639 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch         1     76948.975 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch         2     39269.137 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch         4     19744.031 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch         8      9876.226 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch        16      4922.981 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch        32      2591.423 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch        64      1287.101 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch       128       641.624 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch       256       322.155 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch       512       158.936 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch      1024        79.783 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch      2048        40.117 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch      4096        33.279 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch      8192        28.852 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch     10000        26.589 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch     16384        25.261 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch     32768        22.927 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch     65536        22.011 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch    131072        20.545 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch    262144        20.180 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch    524288        20.256 ns/sample  wrong 0
+classify   pytorch eager  fp32  gpu  batch   1048576        19.947 ns/sample  wrong 0
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/studies/bench_precision_pytorch.py --network mnist --device cuda --precision fp16 --max-log2 20 --target-seconds 0.1 --output-dir /home/tscox/fem-surrogate/examples/studies/results/20325212
+USDT:2026-11-13 06:38:24 2050591:2050591 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-13 06:38:24 2050591:2050591 SyncActivityProfilerHandler.cpp:46] profiler_stop
+gpu kernels for one fp16 forward pass (batch 65536), tensor cores: yes
+    ampere_fp16_s16816gemm_fp16_128x256_ldg8_relu_f2f_stages_64x3_tn
+    void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scala
+    void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_64x1_tn_align2>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_
+accuracy: 9773/10000 correct, 0 differ from fp64, max |logit error| 1.684e-02
+inference  pytorch eager  fp16  gpu  batch         1     37581.923 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         2     20234.482 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         4     10081.953 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch         8      5036.799 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        16      2527.900 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        32      1406.969 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch        64       700.873 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       128       350.887 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       256       175.158 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch       512        87.539 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      1024        39.696 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      2048        19.603 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      4096         9.920 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch      8192         4.974 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     10000         4.023 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     16384         2.700 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     32768         2.375 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch     65536         2.294 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    131072         2.093 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    262144         1.990 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch    524288         1.911 ns/sample  wrong 0
+inference  pytorch eager  fp16  gpu  batch   1048576         1.854 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch         1     78468.085 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch         2     41799.525 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch         4     21048.261 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch         8     10444.692 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch        16      5243.567 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch        32      2840.986 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch        64      1418.955 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch       128       711.341 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch       256       355.244 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch       512       177.296 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch      1024        82.520 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch      2048        41.183 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch      4096        20.582 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch      8192        10.322 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch     10000         9.249 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch     16384         8.985 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch     32768         8.427 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch     65536         8.028 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch    131072         7.560 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch    262144         7.395 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch    524288         7.305 ns/sample  wrong 0
+classify   pytorch eager  fp16  gpu  batch   1048576         7.240 ns/sample  wrong 0
+=== plot
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/studies/plot_studies.py /home/tscox/fem-surrogate/examples/studies/results/20325212 --cpu Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads --gpu NVIDIA A100 80GB PCIe
+wrote figures, captions.md and summary.md to /home/tscox/fem-surrogate/examples/studies/results/20325212
+PASS: results in /home/tscox/fem-surrogate/examples/studies/results/20325212

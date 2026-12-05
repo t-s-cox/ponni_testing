@@ -1,0 +1,549 @@
+job 18736008 on node0389.palmetto.clemson.edu, Fri Oct 30 06:41:22 EDT 2026
+NVIDIA A100 80GB PCIe, 580.178.04, 81920 MiB
+Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads
+hidden 128, batches 1 to 2^20 plus 10000, about 0.1 s per trial
+torch 2.14.0+cu126 cuda 12.6
+=== download (if needed) and verify mnist, train, export to onnx, and compile with ponni's generator
+mnist ready in /home/tscox/fem-surrogate/examples/mnist-demo/data
+W1030 06:41:54.601000 187437 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1030 06:41:54.602000 187437 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1030 06:41:54.602000 187437 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1030 06:41:54.602000 187437 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+training on cpu: 60000 images, testing on 10000
+epoch 1: last batch loss 0.0968, test accuracy 0.9533
+epoch 2: last batch loss 0.0825, test accuracy 0.9693
+epoch 3: last batch loss 0.0296, test accuracy 0.9732
+epoch 4: last batch loss 0.0436, test accuracy 0.9766
+epoch 5: last batch loss 0.0366, test accuracy 0.9773
+exported network: 784 -> 128 relu -> 10, test accuracy 0.9773 (pytorch, cpu, float32)
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Check the ONNX model...
+[torch.onnx] Check the ONNX model... ✅
+[torch.onnx] Execute the model with ONNX Runtime...
+[torch.onnx] Execute the model with ONNX Runtime... ✅
+[torch.onnx] Verify output accuracy...
+[torch.onnx] Verify output accuracy... ✅
+exported mnist.onnx: max |torch - onnxruntime| = 1.53e-05
+generated /home/tscox/fem-surrogate/examples/mnist-demo/generated/MnistModel.hpp and /home/tscox/fem-surrogate/examples/mnist-demo/generated/weights.ponni
+=== cmake -S /home/tscox/fem-surrogate/examples/mnist-demo -B /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-gpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos/bin/nvcc_wrapper -DMNIST_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_CUDA=ON -DKokkos_ARCH_AMPERE80=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using NVIDIA version 12.3.52)
+-- Using -std=c++20 for C++20 standard as feature
+-- Built-in Execution Spaces:
+--     Device Parallel: Kokkos::Cuda
+--     Host Parallel: NoTypeDefined
+--       Host Serial: SERIAL
+-- 
+-- Architectures:
+--  AMPERE80
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: SERIAL;CUDA
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (8.7s)
+-- Generating done (2.4s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-gpu
+=== cmake --build /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-gpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[ 26%] Built target impl_git_version
+[ 73%] Built target kokkoscore
+[ 86%] Built target kokkossimd
+[ 86%] Built target kokkosalgorithms
+[ 93%] Built target kokkoscontainers
+[ 96%] Building CXX object CMakeFiles/bench_ponni.dir/bench_ponni.cpp.o
+[100%] Linking CXX executable bench_ponni
+[100%] Built target bench_ponni
+=== cmake -S /home/tscox/fem-surrogate/examples/mnist-demo -B /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-cpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DMNIST_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_OPENMP=ON -DKokkos_ARCH_NATIVE=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using GNU version 12.3.0)
+-- Using -std=c++20 for C++20 standard as feature
+-- SIMD: AVX512 detected
+-- Built-in Execution Spaces:
+--     Device Parallel: NoTypeDefined
+--     Host Parallel: Kokkos::OpenMP
+--       Host Serial: NONE
+-- 
+-- Architectures:
+--  NATIVE
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: OPENMP
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (2.2s)
+-- Generating done (2.3s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-cpu
+=== cmake --build /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-cpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[ 21%] Built target impl_git_version
+[ 71%] Built target kokkoscore
+[ 85%] Built target kokkossimd
+[ 85%] Built target kokkosalgorithms
+[ 92%] Built target kokkoscontainers
+[ 96%] Building CXX object CMakeFiles/bench_ponni.dir/bench_ponni.cpp.o
+[100%] Linking CXX executable bench_ponni
+[100%] Built target bench_ponni
+=== /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-gpu/bench_ponni --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/ponni_gpu.csv
+execution space: Cuda (gpu)
+reference: 1090/1090 PyTorch outputs match (max |error| 1.91e-05)  ok
+inference  ponni infer_batch  gpu  batch        1   3071892.364 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch        1   3072352.606 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch        2   1537059.788 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch        2   1537311.667 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch        4    768395.705 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch        4    768434.992 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch        8    382828.087 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch        8    382852.235 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch       16    194332.998 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch       16    194342.977 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch       32     97331.405 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch       32     97328.804 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch       64    129881.215 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    gpu  batch       64    129848.375 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  gpu  batch      128     65371.099 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_one    gpu  batch      128     65328.979 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_batch  gpu  batch      256     32664.220 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_one    gpu  batch      256     32658.509 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_batch  gpu  batch      512     16465.491 ns/image  disagree 0  accuracy 0.9844
+inference  ponni infer_one    gpu  batch      512     16467.362 ns/image  disagree 0  accuracy 0.9844
+inference  ponni infer_batch  gpu  batch     1024      8647.688 ns/image  disagree 0  accuracy 0.9727
+inference  ponni infer_one    gpu  batch     1024      8646.777 ns/image  disagree 0  accuracy 0.9727
+inference  ponni infer_batch  gpu  batch     2048      4500.145 ns/image  disagree 0  accuracy 0.9678
+inference  ponni infer_one    gpu  batch     2048      4498.784 ns/image  disagree 0  accuracy 0.9678
+inference  ponni infer_batch  gpu  batch     4096      2278.600 ns/image  disagree 0  accuracy 0.9690
+inference  ponni infer_one    gpu  batch     4096      2277.963 ns/image  disagree 0  accuracy 0.9690
+inference  ponni infer_batch  gpu  batch     8192      2581.358 ns/image  disagree 0  accuracy 0.9763
+inference  ponni infer_one    gpu  batch     8192      2582.917 ns/image  disagree 0  accuracy 0.9763
+inference  ponni infer_batch  gpu  batch    10000      2327.979 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    gpu  batch    10000      2327.981 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_batch  gpu  batch    16384      1492.751 ns/image  disagree 0  accuracy 0.9753
+inference  ponni infer_one    gpu  batch    16384      1492.518 ns/image  disagree 0  accuracy 0.9753
+inference  ponni infer_batch  gpu  batch    32768       795.736 ns/image  disagree 0  accuracy 0.9765
+inference  ponni infer_one    gpu  batch    32768       795.750 ns/image  disagree 0  accuracy 0.9765
+inference  ponni infer_batch  gpu  batch    65536       440.745 ns/image  disagree 0  accuracy 0.9768
+inference  ponni infer_one    gpu  batch    65536       440.729 ns/image  disagree 0  accuracy 0.9768
+inference  ponni infer_batch  gpu  batch   131072       280.220 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    gpu  batch   131072       280.152 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_batch  gpu  batch   262144       283.169 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_one    gpu  batch   262144       283.262 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_batch  gpu  batch   524288       290.361 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_one    gpu  batch   524288       290.279 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_batch  gpu  batch  1048576       269.254 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    gpu  batch  1048576       269.380 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    gpu  batch        1   1826035.000 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch        2    921476.691 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch        4    463815.921 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch        8    233796.521 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch       16    118394.971 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch       32     60565.201 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch       64     53897.343 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    gpu  batch      128     27059.629 ns/image  disagree 0  accuracy 0.9922
+classify   ponni infer_one    gpu  batch      256     13529.536 ns/image  disagree 0  accuracy 0.9922
+classify   ponni infer_one    gpu  batch      512      6811.108 ns/image  disagree 0  accuracy 0.9844
+classify   ponni infer_one    gpu  batch     1024      3566.559 ns/image  disagree 0  accuracy 0.9727
+classify   ponni infer_one    gpu  batch     2048      1856.426 ns/image  disagree 0  accuracy 0.9678
+classify   ponni infer_one    gpu  batch     4096       939.203 ns/image  disagree 0  accuracy 0.9690
+classify   ponni infer_one    gpu  batch     8192       893.270 ns/image  disagree 0  accuracy 0.9763
+classify   ponni infer_one    gpu  batch    10000       964.489 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    gpu  batch    16384       647.265 ns/image  disagree 0  accuracy 0.9753
+classify   ponni infer_one    gpu  batch    32768       379.448 ns/image  disagree 0  accuracy 0.9765
+classify   ponni infer_one    gpu  batch    65536       264.320 ns/image  disagree 0  accuracy 0.9768
+classify   ponni infer_one    gpu  batch   131072       248.710 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    gpu  batch   262144       247.996 ns/image  disagree 0  accuracy 0.9772
+classify   ponni infer_one    gpu  batch   524288       248.726 ns/image  disagree 0  accuracy 0.9772
+classify   ponni infer_one    gpu  batch  1048576       250.967 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with PyTorch at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/ponni_gpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-cpu/bench_ponni --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/ponni_cpu.csv
+execution space: OpenMP (cpu)
+reference: 1090/1090 PyTorch outputs match (max |error| 1.53e-05)  ok
+inference  ponni infer_batch  cpu  batch        1    116346.193 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch        1    116152.771 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch        2     58409.651 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch        2     58315.340 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch        4     29254.830 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch        4     29203.165 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch        8     14685.136 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch        8     14662.034 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch       16      7408.072 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch       16      7398.683 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch       32      7300.562 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch       32      7294.535 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch       64      7242.183 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_one    cpu  batch       64      7239.248 ns/image  disagree 0  accuracy 1.0000
+inference  ponni infer_batch  cpu  batch      128      6305.173 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_one    cpu  batch      128      6299.913 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_batch  cpu  batch      256      5846.405 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_one    cpu  batch      256      5843.510 ns/image  disagree 0  accuracy 0.9922
+inference  ponni infer_batch  cpu  batch      512      5899.141 ns/image  disagree 0  accuracy 0.9844
+inference  ponni infer_one    cpu  batch      512      5895.304 ns/image  disagree 0  accuracy 0.9844
+inference  ponni infer_batch  cpu  batch     1024      5918.226 ns/image  disagree 0  accuracy 0.9727
+inference  ponni infer_one    cpu  batch     1024      5913.930 ns/image  disagree 0  accuracy 0.9727
+inference  ponni infer_batch  cpu  batch     2048      5852.405 ns/image  disagree 0  accuracy 0.9678
+inference  ponni infer_one    cpu  batch     2048      5850.589 ns/image  disagree 0  accuracy 0.9678
+inference  ponni infer_batch  cpu  batch     4096      5821.630 ns/image  disagree 0  accuracy 0.9690
+inference  ponni infer_one    cpu  batch     4096      5818.393 ns/image  disagree 0  accuracy 0.9690
+inference  ponni infer_batch  cpu  batch     8192      5825.304 ns/image  disagree 0  accuracy 0.9763
+inference  ponni infer_one    cpu  batch     8192      5822.485 ns/image  disagree 0  accuracy 0.9763
+inference  ponni infer_batch  cpu  batch    10000      5726.316 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    cpu  batch    10000      5724.725 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_batch  cpu  batch    16384      5883.623 ns/image  disagree 0  accuracy 0.9753
+inference  ponni infer_one    cpu  batch    16384      5882.334 ns/image  disagree 0  accuracy 0.9753
+inference  ponni infer_batch  cpu  batch    32768      6067.282 ns/image  disagree 0  accuracy 0.9765
+inference  ponni infer_one    cpu  batch    32768      6066.149 ns/image  disagree 0  accuracy 0.9765
+inference  ponni infer_batch  cpu  batch    65536      6129.517 ns/image  disagree 0  accuracy 0.9768
+inference  ponni infer_one    cpu  batch    65536      6127.632 ns/image  disagree 0  accuracy 0.9768
+inference  ponni infer_batch  cpu  batch   131072      6085.712 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    cpu  batch   131072      6084.265 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_batch  cpu  batch   262144      6070.512 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_one    cpu  batch   262144      6069.162 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_batch  cpu  batch   524288      6068.026 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_one    cpu  batch   524288      6066.261 ns/image  disagree 0  accuracy 0.9772
+inference  ponni infer_batch  cpu  batch  1048576      6058.268 ns/image  disagree 0  accuracy 0.9773
+inference  ponni infer_one    cpu  batch  1048576      6058.968 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    cpu  batch        1    116979.846 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch        2     58729.436 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch        4     29397.164 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch        8     14730.312 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch       16      7399.369 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch       32      7290.861 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch       64      7239.057 ns/image  disagree 0  accuracy 1.0000
+classify   ponni infer_one    cpu  batch      128      6317.342 ns/image  disagree 0  accuracy 0.9922
+classify   ponni infer_one    cpu  batch      256      5863.424 ns/image  disagree 0  accuracy 0.9922
+classify   ponni infer_one    cpu  batch      512      5857.708 ns/image  disagree 0  accuracy 0.9844
+classify   ponni infer_one    cpu  batch     1024      5877.397 ns/image  disagree 0  accuracy 0.9727
+classify   ponni infer_one    cpu  batch     2048      5864.012 ns/image  disagree 0  accuracy 0.9678
+classify   ponni infer_one    cpu  batch     4096      5859.038 ns/image  disagree 0  accuracy 0.9690
+classify   ponni infer_one    cpu  batch     8192      5871.336 ns/image  disagree 0  accuracy 0.9763
+classify   ponni infer_one    cpu  batch    10000      5761.287 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    cpu  batch    16384      5857.525 ns/image  disagree 0  accuracy 0.9753
+classify   ponni infer_one    cpu  batch    32768      5849.587 ns/image  disagree 0  accuracy 0.9765
+classify   ponni infer_one    cpu  batch    65536      5865.614 ns/image  disagree 0  accuracy 0.9768
+classify   ponni infer_one    cpu  batch   131072      6211.444 ns/image  disagree 0  accuracy 0.9773
+classify   ponni infer_one    cpu  batch   262144      6328.585 ns/image  disagree 0  accuracy 0.9772
+classify   ponni infer_one    cpu  batch   524288      6190.793 ns/image  disagree 0  accuracy 0.9772
+classify   ponni infer_one    cpu  batch  1048576      6098.513 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with PyTorch at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/ponni_cpu.csv
+=== cmake -S /home/tscox/fem-surrogate/examples/mnist-demo/libtorch -B /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-libtorch -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DTORCH_DIR=/home/tscox/fem-surrogate/examples/xor-demo/.venv/lib/python3.11/site-packages/torch
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-libtorch
+=== cmake --build /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-libtorch -j 20
+[100%] Built target bench_libtorch
+=== /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-libtorch/bench_libtorch --device cuda --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/libtorch_gpu.csv
+libtorch on gpu: 20 cpu threads
+inference  libtorch  gpu  batch        1     25169.182 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch        2     12699.278 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch        4      6315.484 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch        8      3150.561 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch       16      1578.176 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch       32       894.194 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch       64       445.912 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  gpu  batch      128       221.145 ns/image  disagree 0  accuracy 0.9922
+inference  libtorch  gpu  batch      256       110.489 ns/image  disagree 0  accuracy 0.9922
+inference  libtorch  gpu  batch      512        64.270 ns/image  disagree 0  accuracy 0.9844
+inference  libtorch  gpu  batch     1024        41.489 ns/image  disagree 0  accuracy 0.9727
+inference  libtorch  gpu  batch     2048        27.726 ns/image  disagree 0  accuracy 0.9678
+inference  libtorch  gpu  batch     4096        22.604 ns/image  disagree 0  accuracy 0.9690
+inference  libtorch  gpu  batch     8192        19.640 ns/image  disagree 0  accuracy 0.9763
+inference  libtorch  gpu  batch    10000        17.087 ns/image  disagree 0  accuracy 0.9773
+inference  libtorch  gpu  batch    16384        16.575 ns/image  disagree 0  accuracy 0.9753
+inference  libtorch  gpu  batch    32768        14.945 ns/image  disagree 0  accuracy 0.9765
+inference  libtorch  gpu  batch    65536        14.374 ns/image  disagree 0  accuracy 0.9768
+inference  libtorch  gpu  batch   131072        12.846 ns/image  disagree 0  accuracy 0.9773
+inference  libtorch  gpu  batch   262144        12.671 ns/image  disagree 0  accuracy 0.9772
+inference  libtorch  gpu  batch   524288        12.890 ns/image  disagree 0  accuracy 0.9772
+inference  libtorch  gpu  batch  1048576        12.450 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  gpu  batch        1     52872.354 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch        2     26508.024 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch        4     13259.036 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch        8      6605.442 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch       16      3307.905 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch       32      1767.308 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch       64       884.463 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  gpu  batch      128       438.249 ns/image  disagree 0  accuracy 0.9922
+classify   libtorch  gpu  batch      256       218.584 ns/image  disagree 0  accuracy 0.9922
+classify   libtorch  gpu  batch      512       109.518 ns/image  disagree 0  accuracy 0.9844
+classify   libtorch  gpu  batch     1024        62.515 ns/image  disagree 0  accuracy 0.9727
+classify   libtorch  gpu  batch     2048        40.274 ns/image  disagree 0  accuracy 0.9678
+classify   libtorch  gpu  batch     4096        33.393 ns/image  disagree 0  accuracy 0.9690
+classify   libtorch  gpu  batch     8192        28.808 ns/image  disagree 0  accuracy 0.9763
+classify   libtorch  gpu  batch    10000        26.499 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  gpu  batch    16384        25.160 ns/image  disagree 0  accuracy 0.9753
+classify   libtorch  gpu  batch    32768        22.832 ns/image  disagree 0  accuracy 0.9765
+classify   libtorch  gpu  batch    65536        21.854 ns/image  disagree 0  accuracy 0.9768
+classify   libtorch  gpu  batch   131072        20.499 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  gpu  batch   262144        20.118 ns/image  disagree 0  accuracy 0.9772
+classify   libtorch  gpu  batch   524288        20.174 ns/image  disagree 0  accuracy 0.9772
+classify   libtorch  gpu  batch  1048576        19.890 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/libtorch_gpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/build-a100-libtorch/bench_libtorch --device cpu --threads 20 --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/libtorch_cpu.csv
+libtorch on cpu: 20 cpu threads
+inference  libtorch  cpu  batch        1     13341.603 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch        2      6567.127 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch        4      5756.362 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch        8      3056.830 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch       16      1662.601 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch       32       965.997 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch       64       610.195 ns/image  disagree 0  accuracy 1.0000
+inference  libtorch  cpu  batch      128       488.562 ns/image  disagree 0  accuracy 0.9922
+inference  libtorch  cpu  batch      256       331.979 ns/image  disagree 0  accuracy 0.9922
+inference  libtorch  cpu  batch      512       211.228 ns/image  disagree 0  accuracy 0.9844
+inference  libtorch  cpu  batch     1024       167.334 ns/image  disagree 0  accuracy 0.9727
+inference  libtorch  cpu  batch     2048       124.852 ns/image  disagree 0  accuracy 0.9678
+inference  libtorch  cpu  batch     4096        99.059 ns/image  disagree 0  accuracy 0.9690
+inference  libtorch  cpu  batch     8192        79.166 ns/image  disagree 0  accuracy 0.9763
+inference  libtorch  cpu  batch    10000        76.675 ns/image  disagree 0  accuracy 0.9773
+inference  libtorch  cpu  batch    16384        84.685 ns/image  disagree 0  accuracy 0.9753
+inference  libtorch  cpu  batch    32768        98.935 ns/image  disagree 0  accuracy 0.9765
+inference  libtorch  cpu  batch    65536       121.682 ns/image  disagree 0  accuracy 0.9768
+inference  libtorch  cpu  batch   131072       128.423 ns/image  disagree 0  accuracy 0.9773
+inference  libtorch  cpu  batch   262144       122.825 ns/image  disagree 0  accuracy 0.9772
+inference  libtorch  cpu  batch   524288       121.294 ns/image  disagree 0  accuracy 0.9772
+inference  libtorch  cpu  batch  1048576       121.107 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  cpu  batch        1     21636.396 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch        2     10653.949 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch        4      8112.977 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch        8      4408.376 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch       16      2525.948 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch       32      1559.434 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch       64      1017.514 ns/image  disagree 0  accuracy 1.0000
+classify   libtorch  cpu  batch      128       719.683 ns/image  disagree 0  accuracy 0.9922
+classify   libtorch  cpu  batch      256       456.801 ns/image  disagree 0  accuracy 0.9922
+classify   libtorch  cpu  batch      512       314.505 ns/image  disagree 0  accuracy 0.9844
+classify   libtorch  cpu  batch     1024       231.096 ns/image  disagree 0  accuracy 0.9727
+classify   libtorch  cpu  batch     2048       200.384 ns/image  disagree 0  accuracy 0.9678
+classify   libtorch  cpu  batch     4096       175.311 ns/image  disagree 0  accuracy 0.9690
+classify   libtorch  cpu  batch     8192       214.786 ns/image  disagree 0  accuracy 0.9763
+classify   libtorch  cpu  batch    10000       195.179 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  cpu  batch    16384       259.034 ns/image  disagree 0  accuracy 0.9753
+classify   libtorch  cpu  batch    32768       306.675 ns/image  disagree 0  accuracy 0.9765
+classify   libtorch  cpu  batch    65536       319.296 ns/image  disagree 0  accuracy 0.9768
+classify   libtorch  cpu  batch   131072       301.848 ns/image  disagree 0  accuracy 0.9773
+classify   libtorch  cpu  batch   262144       296.400 ns/image  disagree 0  accuracy 0.9772
+classify   libtorch  cpu  batch   524288       293.793 ns/image  disagree 0  accuracy 0.9772
+classify   libtorch  cpu  batch  1048576       355.207 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/libtorch_cpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/../xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/mnist-demo/bench_pytorch.py --device cuda --mode eager --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_eager_gpu.csv
+pytorch eager on gpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch eager  gpu  batch        1     37884.848 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch        2     19094.653 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch        4      9558.422 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch        8      4811.175 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch       16      2401.579 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch       32      1297.101 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch       64       647.958 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  gpu  batch      128       321.242 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch eager  gpu  batch      256       161.349 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch eager  gpu  batch      512        81.385 ns/image  disagree 0  accuracy 0.9844
+inference  pytorch eager  gpu  batch     1024        41.754 ns/image  disagree 0  accuracy 0.9727
+inference  pytorch eager  gpu  batch     2048        27.797 ns/image  disagree 0  accuracy 0.9678
+inference  pytorch eager  gpu  batch     4096        22.616 ns/image  disagree 0  accuracy 0.9690
+inference  pytorch eager  gpu  batch     8192        19.641 ns/image  disagree 0  accuracy 0.9763
+inference  pytorch eager  gpu  batch    10000        17.122 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch eager  gpu  batch    16384        16.577 ns/image  disagree 0  accuracy 0.9753
+inference  pytorch eager  gpu  batch    32768        14.930 ns/image  disagree 0  accuracy 0.9765
+inference  pytorch eager  gpu  batch    65536        14.394 ns/image  disagree 0  accuracy 0.9768
+inference  pytorch eager  gpu  batch   131072        12.845 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch eager  gpu  batch   262144        12.676 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch eager  gpu  batch   524288        12.896 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch eager  gpu  batch  1048576        12.449 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  gpu  batch        1     75179.070 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch        2     38121.761 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch        4     19135.798 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch        8      9558.111 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch       16      4783.164 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch       32      2489.377 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch       64      1248.949 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  gpu  batch      128       623.752 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch eager  gpu  batch      256       311.818 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch eager  gpu  batch      512       156.679 ns/image  disagree 0  accuracy 0.9844
+classify   pytorch eager  gpu  batch     1024        76.309 ns/image  disagree 0  accuracy 0.9727
+classify   pytorch eager  gpu  batch     2048        40.331 ns/image  disagree 0  accuracy 0.9678
+classify   pytorch eager  gpu  batch     4096        33.363 ns/image  disagree 0  accuracy 0.9690
+classify   pytorch eager  gpu  batch     8192        28.869 ns/image  disagree 0  accuracy 0.9763
+classify   pytorch eager  gpu  batch    10000        26.524 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  gpu  batch    16384        25.162 ns/image  disagree 0  accuracy 0.9753
+classify   pytorch eager  gpu  batch    32768        22.829 ns/image  disagree 0  accuracy 0.9765
+classify   pytorch eager  gpu  batch    65536        21.861 ns/image  disagree 0  accuracy 0.9768
+classify   pytorch eager  gpu  batch   131072        20.499 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  gpu  batch   262144        20.123 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch eager  gpu  batch   524288        20.173 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch eager  gpu  batch  1048576        19.895 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_eager_gpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/../xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/mnist-demo/bench_pytorch.py --device cpu --mode eager --threads 20 --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_eager_cpu.csv
+pytorch eager on cpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch eager  cpu  batch        1     23086.228 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch        2     11603.145 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch        4      8319.541 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch        8      4294.866 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch       16      2303.461 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch       32      1281.776 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch       64       765.909 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch eager  cpu  batch      128       577.926 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch eager  cpu  batch      256       365.104 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch eager  cpu  batch      512       234.512 ns/image  disagree 0  accuracy 0.9844
+inference  pytorch eager  cpu  batch     1024       178.474 ns/image  disagree 0  accuracy 0.9727
+inference  pytorch eager  cpu  batch     2048       129.855 ns/image  disagree 0  accuracy 0.9678
+inference  pytorch eager  cpu  batch     4096       102.314 ns/image  disagree 0  accuracy 0.9690
+inference  pytorch eager  cpu  batch     8192        80.099 ns/image  disagree 0  accuracy 0.9763
+inference  pytorch eager  cpu  batch    10000        77.487 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch eager  cpu  batch    16384        86.791 ns/image  disagree 0  accuracy 0.9753
+inference  pytorch eager  cpu  batch    32768        99.965 ns/image  disagree 0  accuracy 0.9765
+inference  pytorch eager  cpu  batch    65536       132.291 ns/image  disagree 0  accuracy 0.9768
+inference  pytorch eager  cpu  batch   131072       129.741 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch eager  cpu  batch   262144       124.374 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch eager  cpu  batch   524288       121.775 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch eager  cpu  batch  1048576       122.638 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  cpu  batch        1     38535.035 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch        2     18848.235 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch        4     12372.703 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch        8      6569.357 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch       16      3575.366 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch       32      2098.976 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch       64      1287.695 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch eager  cpu  batch      128       859.523 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch eager  cpu  batch      256       537.800 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch eager  cpu  batch      512       360.465 ns/image  disagree 0  accuracy 0.9844
+classify   pytorch eager  cpu  batch     1024       259.012 ns/image  disagree 0  accuracy 0.9727
+classify   pytorch eager  cpu  batch     2048       215.685 ns/image  disagree 0  accuracy 0.9678
+classify   pytorch eager  cpu  batch     4096       160.434 ns/image  disagree 0  accuracy 0.9690
+classify   pytorch eager  cpu  batch     8192       145.282 ns/image  disagree 0  accuracy 0.9763
+classify   pytorch eager  cpu  batch    10000       191.523 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  cpu  batch    16384       306.135 ns/image  disagree 0  accuracy 0.9753
+classify   pytorch eager  cpu  batch    32768       306.710 ns/image  disagree 0  accuracy 0.9765
+classify   pytorch eager  cpu  batch    65536       318.375 ns/image  disagree 0  accuracy 0.9768
+classify   pytorch eager  cpu  batch   131072       309.306 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch eager  cpu  batch   262144       300.383 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch eager  cpu  batch   524288       293.445 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch eager  cpu  batch  1048576       354.958 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_eager_cpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/../xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/mnist-demo/bench_pytorch.py --device cuda --mode compile --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_compile_gpu.csv
+pytorch compile on gpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch compile  gpu  batch        1     91929.505 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch        2     49056.934 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch        4     24493.455 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch        8     12244.058 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch       16      6162.968 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch       32      3223.664 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch       64      1593.238 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  gpu  batch      128       795.886 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch compile  gpu  batch      256       399.916 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch compile  gpu  batch      512       199.551 ns/image  disagree 0  accuracy 0.9844
+inference  pytorch compile  gpu  batch     1024       100.359 ns/image  disagree 0  accuracy 0.9727
+inference  pytorch compile  gpu  batch     2048        48.583 ns/image  disagree 0  accuracy 0.9678
+inference  pytorch compile  gpu  batch     4096        25.561 ns/image  disagree 0  accuracy 0.9690
+inference  pytorch compile  gpu  batch     8192        15.798 ns/image  disagree 0  accuracy 0.9763
+inference  pytorch compile  gpu  batch    10000        15.186 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch compile  gpu  batch    16384        14.761 ns/image  disagree 0  accuracy 0.9753
+inference  pytorch compile  gpu  batch    32768        13.245 ns/image  disagree 0  accuracy 0.9765
+inference  pytorch compile  gpu  batch    65536        13.793 ns/image  disagree 0  accuracy 0.9768
+inference  pytorch compile  gpu  batch   131072        12.499 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch compile  gpu  batch   262144        12.346 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch compile  gpu  batch   524288        12.331 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch compile  gpu  batch  1048576        12.287 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  gpu  batch        1     95438.223 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch        2     51512.686 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch        4     25631.213 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch        8     12780.306 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch       16      6471.831 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch       32      3361.590 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch       64      1667.725 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  gpu  batch      128       842.047 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch compile  gpu  batch      256       420.469 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch compile  gpu  batch      512       210.566 ns/image  disagree 0  accuracy 0.9844
+classify   pytorch compile  gpu  batch     1024       104.884 ns/image  disagree 0  accuracy 0.9727
+classify   pytorch compile  gpu  batch     2048        50.937 ns/image  disagree 0  accuracy 0.9678
+classify   pytorch compile  gpu  batch     4096        26.835 ns/image  disagree 0  accuracy 0.9690
+classify   pytorch compile  gpu  batch     8192        19.860 ns/image  disagree 0  accuracy 0.9763
+classify   pytorch compile  gpu  batch    10000        18.985 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  gpu  batch    16384        18.197 ns/image  disagree 0  accuracy 0.9753
+classify   pytorch compile  gpu  batch    32768        17.039 ns/image  disagree 0  accuracy 0.9765
+classify   pytorch compile  gpu  batch    65536        16.643 ns/image  disagree 0  accuracy 0.9768
+classify   pytorch compile  gpu  batch   131072        15.778 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  gpu  batch   262144        15.625 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch compile  gpu  batch   524288        15.632 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch compile  gpu  batch  1048576        15.628 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_compile_gpu.csv
+=== /home/tscox/fem-surrogate/examples/mnist-demo/../xor-demo/.venv/bin/python -I /home/tscox/fem-surrogate/examples/mnist-demo/bench_pytorch.py --device cpu --mode compile --threads 20 --max-log2 20 --target-seconds 0.1 --output /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_compile_cpu.csv
+pytorch compile on cpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch compile  cpu  batch        1     61099.033 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch        2     35553.679 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch        4     19423.352 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch        8      9895.168 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch       16      5109.988 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch       32      2691.205 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch       64      1478.862 ns/image  disagree 0  accuracy 1.0000
+inference  pytorch compile  cpu  batch      128       947.527 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch compile  cpu  batch      256       569.922 ns/image  disagree 0  accuracy 0.9922
+inference  pytorch compile  cpu  batch      512       363.123 ns/image  disagree 0  accuracy 0.9844
+inference  pytorch compile  cpu  batch     1024       273.448 ns/image  disagree 0  accuracy 0.9727
+inference  pytorch compile  cpu  batch     2048       196.002 ns/image  disagree 0  accuracy 0.9678
+inference  pytorch compile  cpu  batch     4096       149.479 ns/image  disagree 0  accuracy 0.9690
+inference  pytorch compile  cpu  batch     8192       114.048 ns/image  disagree 0  accuracy 0.9763
+inference  pytorch compile  cpu  batch    10000       108.522 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch compile  cpu  batch    16384       111.158 ns/image  disagree 0  accuracy 0.9753
+inference  pytorch compile  cpu  batch    32768       121.328 ns/image  disagree 0  accuracy 0.9765
+inference  pytorch compile  cpu  batch    65536       129.931 ns/image  disagree 0  accuracy 0.9768
+inference  pytorch compile  cpu  batch   131072       146.595 ns/image  disagree 0  accuracy 0.9773
+inference  pytorch compile  cpu  batch   262144       146.964 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch compile  cpu  batch   524288       144.563 ns/image  disagree 0  accuracy 0.9772
+inference  pytorch compile  cpu  batch  1048576       146.971 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  cpu  batch        1     59845.898 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch        2     32650.468 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch        4     18572.750 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch        8      9557.157 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch       16      5088.100 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch       32      2820.458 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch       64      1690.390 ns/image  disagree 0  accuracy 1.0000
+classify   pytorch compile  cpu  batch      128      1282.991 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch compile  cpu  batch      256       877.876 ns/image  disagree 0  accuracy 0.9922
+classify   pytorch compile  cpu  batch      512       634.966 ns/image  disagree 0  accuracy 0.9844
+classify   pytorch compile  cpu  batch     1024       510.062 ns/image  disagree 0  accuracy 0.9727
+classify   pytorch compile  cpu  batch     2048       432.069 ns/image  disagree 0  accuracy 0.9678
+classify   pytorch compile  cpu  batch     4096       402.039 ns/image  disagree 0  accuracy 0.9690
+classify   pytorch compile  cpu  batch     8192       355.129 ns/image  disagree 0  accuracy 0.9763
+classify   pytorch compile  cpu  batch    10000       410.241 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  cpu  batch    16384       655.335 ns/image  disagree 0  accuracy 0.9753
+classify   pytorch compile  cpu  batch    32768       710.537 ns/image  disagree 0  accuracy 0.9765
+classify   pytorch compile  cpu  batch    65536       725.494 ns/image  disagree 0  accuracy 0.9768
+classify   pytorch compile  cpu  batch   131072       731.180 ns/image  disagree 0  accuracy 0.9773
+classify   pytorch compile  cpu  batch   262144       734.028 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch compile  cpu  batch   524288       731.716 ns/image  disagree 0  accuracy 0.9772
+classify   pytorch compile  cpu  batch  1048576       729.026 ns/image  disagree 0  accuracy 0.9773
+PASS (at most 0.0000% of images disagree with the reference at any size), results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008/pytorch_compile_cpu.csv
+=== plot
+=== /home/tscox/fem-surrogate/examples/mnist-demo/../xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/mnist-demo/plot_results.py /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008 --cpu Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads --gpu NVIDIA A100 80GB PCIe --network 784→128→10 ReLU MLP (MNIST)
+wrote charts and summary.md to /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008 (0 test-set predictions differ from PyTorch)
+PASS: results in /home/tscox/fem-surrogate/examples/mnist-demo/results/18736008

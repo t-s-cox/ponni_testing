@@ -1,0 +1,1234 @@
+{
+  "constants": {
+    "dense_0_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_0_bias",
+      "shape": [
+        20
+      ]
+    },
+    "dense_0_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_0_weight",
+      "shape": [
+        20,
+        12
+      ]
+    },
+    "dense_10_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_10_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_10_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_10_weight",
+      "shape": [
+        6,
+        30
+      ]
+    },
+    "dense_13_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_13_bias",
+      "shape": [
+        25
+      ]
+    },
+    "dense_13_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_13_weight",
+      "shape": [
+        25,
+        12
+      ]
+    },
+    "dense_15_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_15_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_15_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_15_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "dense_17_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_17_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_17_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_17_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "dense_20_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_20_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_20_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_20_weight",
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "dense_25_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_25_bias",
+      "shape": [
+        12
+      ]
+    },
+    "dense_25_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_25_weight",
+      "shape": [
+        12,
+        6
+      ]
+    },
+    "dense_27_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_27_bias",
+      "shape": [
+        4
+      ]
+    },
+    "dense_27_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_27_weight",
+      "shape": [
+        4,
+        12
+      ]
+    },
+    "dense_2_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_2_bias",
+      "shape": [
+        10
+      ]
+    },
+    "dense_2_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_2_weight",
+      "shape": [
+        10,
+        20
+      ]
+    },
+    "dense_4_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_4_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_4_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_4_weight",
+      "shape": [
+        6,
+        10
+      ]
+    },
+    "dense_6_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_6_bias",
+      "shape": [
+        30
+      ]
+    },
+    "dense_6_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_6_weight",
+      "shape": [
+        30,
+        12
+      ]
+    },
+    "dense_8_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_8_bias",
+      "shape": [
+        6
+      ]
+    },
+    "dense_8_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_8_weight",
+      "shape": [
+        6,
+        30
+      ]
+    }
+  },
+  "inputs": [
+    0
+  ],
+  "metadata": {
+    "batch_symbol": "batch",
+    "ir_version": 10,
+    "operator_counts": {
+      "Add": 5,
+      "Gemm": 12,
+      "Tanh": 11,
+      "Transpose": 2
+    },
+    "operator_schema_counts": {
+      "Add:14": 5,
+      "Gemm:13": 12,
+      "Tanh:13": 11,
+      "Transpose:13": 2
+    },
+    "opset": 20,
+    "opsets": {
+      "ai.onnx": 20
+    },
+    "orientation": "features_batch",
+    "original_node_count": 30,
+    "source": "../workspace_levels.onnx"
+  },
+  "nodes": [
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 55,
+        "weight": 54
+      },
+      "id": 0,
+      "inputs": [
+        0,
+        54,
+        55
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        27
+      ],
+      "source_name": "node_linear"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 57,
+        "weight": 56
+      },
+      "id": 1,
+      "inputs": [
+        27,
+        56,
+        57
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        29
+      ],
+      "source_name": "node_linear_1"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 59,
+        "weight": 58
+      },
+      "id": 2,
+      "inputs": [
+        29,
+        58,
+        59
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        31
+      ],
+      "source_name": "node_linear_2"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 61,
+        "weight": 60
+      },
+      "id": 3,
+      "inputs": [
+        0,
+        60,
+        61
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        33
+      ],
+      "source_name": "node_linear_3"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 63,
+        "weight": 62
+      },
+      "id": 4,
+      "inputs": [
+        33,
+        62,
+        63
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        35
+      ],
+      "source_name": "node_linear_4"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 65,
+        "weight": 64
+      },
+      "id": 5,
+      "inputs": [
+        33,
+        64,
+        65
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        37
+      ],
+      "source_name": "node_linear_5"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 67,
+        "weight": 66
+      },
+      "id": 6,
+      "inputs": [
+        0,
+        66,
+        67
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        40
+      ],
+      "source_name": "node_linear_6"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 69,
+        "weight": 68
+      },
+      "id": 7,
+      "inputs": [
+        40,
+        68,
+        69
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        42
+      ],
+      "source_name": "node_linear_7"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 71,
+        "weight": 70
+      },
+      "id": 8,
+      "inputs": [
+        40,
+        70,
+        71
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        44
+      ],
+      "source_name": "node_linear_8"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 73,
+        "weight": 72
+      },
+      "id": 9,
+      "inputs": [
+        40,
+        72,
+        73
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        47
+      ],
+      "source_name": "node_linear_9"
+    },
+    {
+      "attributes": {
+        "steps": [
+          {
+            "attributes": {
+              "steps": [
+                {
+                  "attributes": {},
+                  "inputs": [
+                    42,
+                    44
+                  ],
+                  "op": "Add"
+                },
+                {
+                  "attributes": {},
+                  "inputs": [
+                    "prev",
+                    47
+                  ],
+                  "op": "Add"
+                }
+              ]
+            },
+            "id": 10,
+            "input_dtypes": [
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "inputs": [
+              42,
+              44,
+              47
+            ],
+            "op": "ElementwiseChain",
+            "output_dtype": "float32",
+            "outputs": [
+              48
+            ]
+          },
+          {
+            "attributes": {
+              "steps": [
+                {
+                  "attributes": {},
+                  "inputs": [
+                    35,
+                    37
+                  ],
+                  "op": "Add"
+                },
+                {
+                  "attributes": {},
+                  "inputs": [
+                    31,
+                    "prev"
+                  ],
+                  "op": "Add"
+                },
+                {
+                  "attributes": {},
+                  "inputs": [
+                    "prev",
+                    48
+                  ],
+                  "op": "Add"
+                }
+              ]
+            },
+            "id": 6,
+            "input_dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "inputs": [
+              35,
+              37,
+              31,
+              48
+            ],
+            "op": "ElementwiseChain",
+            "output_dtype": "float32",
+            "outputs": [
+              50
+            ]
+          }
+        ]
+      },
+      "id": 10,
+      "inputs": [
+        42,
+        44,
+        47,
+        35,
+        37,
+        31
+      ],
+      "op": "PointwiseRegion",
+      "outputs": [
+        50
+      ],
+      "source_name": "node_add_39"
+    },
+    {
+      "attributes": {
+        "activation": "Tanh",
+        "activation_attributes": {},
+        "bias": 75,
+        "weight": 74
+      },
+      "id": 11,
+      "inputs": [
+        50,
+        74,
+        75
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        52
+      ],
+      "source_name": "node_linear_10"
+    },
+    {
+      "attributes": {
+        "bias": 77,
+        "weight": 76
+      },
+      "id": 12,
+      "inputs": [
+        52,
+        76,
+        77
+      ],
+      "op": "Dense",
+      "outputs": [
+        53
+      ],
+      "source_name": "node_linear_11"
+    }
+  ],
+  "outputs": [
+    53
+  ],
+  "tensors": {
+    "0": {
+      "constant_name": null,
+      "consumers": [
+        0,
+        3,
+        6
+      ],
+      "dtype": "float32",
+      "id": 0,
+      "is_constant": false,
+      "is_input": true,
+      "is_output": false,
+      "name": "input",
+      "producer": null,
+      "shape": [
+        12,
+        "batch"
+      ]
+    },
+    "27": {
+      "constant_name": null,
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 27,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh",
+      "producer": 0,
+      "shape": [
+        "batch",
+        20
+      ]
+    },
+    "29": {
+      "constant_name": null,
+      "consumers": [
+        2
+      ],
+      "dtype": "float32",
+      "id": 29,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_1",
+      "producer": 1,
+      "shape": [
+        "batch",
+        10
+      ]
+    },
+    "31": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 31,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_2",
+      "producer": 2,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "33": {
+      "constant_name": null,
+      "consumers": [
+        4,
+        5
+      ],
+      "dtype": "float32",
+      "id": 33,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_3",
+      "producer": 3,
+      "shape": [
+        "batch",
+        30
+      ]
+    },
+    "35": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 35,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_4",
+      "producer": 4,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "37": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 37,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_5",
+      "producer": 5,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "40": {
+      "constant_name": null,
+      "consumers": [
+        7,
+        8,
+        9
+      ],
+      "dtype": "float32",
+      "id": 40,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_6",
+      "producer": 6,
+      "shape": [
+        "batch",
+        25
+      ]
+    },
+    "42": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 42,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_7",
+      "producer": 7,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "44": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 44,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_8",
+      "producer": 8,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "47": {
+      "constant_name": null,
+      "consumers": [
+        10
+      ],
+      "dtype": "float32",
+      "id": 47,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_9",
+      "producer": 9,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "50": {
+      "constant_name": null,
+      "consumers": [
+        11
+      ],
+      "dtype": "float32",
+      "id": 50,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "add_79",
+      "producer": 10,
+      "shape": [
+        "batch",
+        6
+      ]
+    },
+    "52": {
+      "constant_name": null,
+      "consumers": [
+        12
+      ],
+      "dtype": "float32",
+      "id": 52,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "tanh_10",
+      "producer": 11,
+      "shape": [
+        "batch",
+        12
+      ]
+    },
+    "53": {
+      "constant_name": null,
+      "consumers": [],
+      "dtype": "float32",
+      "id": 53,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": true,
+      "name": "linear_11",
+      "producer": 12,
+      "shape": [
+        "batch",
+        4
+      ]
+    },
+    "54": {
+      "constant_name": "dense_0_weight",
+      "consumers": [
+        0
+      ],
+      "dtype": "float32",
+      "id": 54,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_0_weight",
+      "producer": null,
+      "shape": [
+        20,
+        12
+      ]
+    },
+    "55": {
+      "constant_name": "dense_0_bias",
+      "consumers": [
+        0
+      ],
+      "dtype": "float32",
+      "id": 55,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_0_bias",
+      "producer": null,
+      "shape": [
+        20
+      ]
+    },
+    "56": {
+      "constant_name": "dense_2_weight",
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 56,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_2_weight",
+      "producer": null,
+      "shape": [
+        10,
+        20
+      ]
+    },
+    "57": {
+      "constant_name": "dense_2_bias",
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 57,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_2_bias",
+      "producer": null,
+      "shape": [
+        10
+      ]
+    },
+    "58": {
+      "constant_name": "dense_4_weight",
+      "consumers": [
+        2
+      ],
+      "dtype": "float32",
+      "id": 58,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_4_weight",
+      "producer": null,
+      "shape": [
+        6,
+        10
+      ]
+    },
+    "59": {
+      "constant_name": "dense_4_bias",
+      "consumers": [
+        2
+      ],
+      "dtype": "float32",
+      "id": 59,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_4_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "60": {
+      "constant_name": "dense_6_weight",
+      "consumers": [
+        3
+      ],
+      "dtype": "float32",
+      "id": 60,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_6_weight",
+      "producer": null,
+      "shape": [
+        30,
+        12
+      ]
+    },
+    "61": {
+      "constant_name": "dense_6_bias",
+      "consumers": [
+        3
+      ],
+      "dtype": "float32",
+      "id": 61,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_6_bias",
+      "producer": null,
+      "shape": [
+        30
+      ]
+    },
+    "62": {
+      "constant_name": "dense_8_weight",
+      "consumers": [
+        4
+      ],
+      "dtype": "float32",
+      "id": 62,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_8_weight",
+      "producer": null,
+      "shape": [
+        6,
+        30
+      ]
+    },
+    "63": {
+      "constant_name": "dense_8_bias",
+      "consumers": [
+        4
+      ],
+      "dtype": "float32",
+      "id": 63,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_8_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "64": {
+      "constant_name": "dense_10_weight",
+      "consumers": [
+        5
+      ],
+      "dtype": "float32",
+      "id": 64,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_10_weight",
+      "producer": null,
+      "shape": [
+        6,
+        30
+      ]
+    },
+    "65": {
+      "constant_name": "dense_10_bias",
+      "consumers": [
+        5
+      ],
+      "dtype": "float32",
+      "id": 65,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_10_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "66": {
+      "constant_name": "dense_13_weight",
+      "consumers": [
+        6
+      ],
+      "dtype": "float32",
+      "id": 66,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_13_weight",
+      "producer": null,
+      "shape": [
+        25,
+        12
+      ]
+    },
+    "67": {
+      "constant_name": "dense_13_bias",
+      "consumers": [
+        6
+      ],
+      "dtype": "float32",
+      "id": 67,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_13_bias",
+      "producer": null,
+      "shape": [
+        25
+      ]
+    },
+    "68": {
+      "constant_name": "dense_15_weight",
+      "consumers": [
+        7
+      ],
+      "dtype": "float32",
+      "id": 68,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_15_weight",
+      "producer": null,
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "69": {
+      "constant_name": "dense_15_bias",
+      "consumers": [
+        7
+      ],
+      "dtype": "float32",
+      "id": 69,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_15_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "70": {
+      "constant_name": "dense_17_weight",
+      "consumers": [
+        8
+      ],
+      "dtype": "float32",
+      "id": 70,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_17_weight",
+      "producer": null,
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "71": {
+      "constant_name": "dense_17_bias",
+      "consumers": [
+        8
+      ],
+      "dtype": "float32",
+      "id": 71,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_17_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "72": {
+      "constant_name": "dense_20_weight",
+      "consumers": [
+        9
+      ],
+      "dtype": "float32",
+      "id": 72,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_20_weight",
+      "producer": null,
+      "shape": [
+        6,
+        25
+      ]
+    },
+    "73": {
+      "constant_name": "dense_20_bias",
+      "consumers": [
+        9
+      ],
+      "dtype": "float32",
+      "id": 73,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_20_bias",
+      "producer": null,
+      "shape": [
+        6
+      ]
+    },
+    "74": {
+      "constant_name": "dense_25_weight",
+      "consumers": [
+        11
+      ],
+      "dtype": "float32",
+      "id": 74,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_25_weight",
+      "producer": null,
+      "shape": [
+        12,
+        6
+      ]
+    },
+    "75": {
+      "constant_name": "dense_25_bias",
+      "consumers": [
+        11
+      ],
+      "dtype": "float32",
+      "id": 75,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_25_bias",
+      "producer": null,
+      "shape": [
+        12
+      ]
+    },
+    "76": {
+      "constant_name": "dense_27_weight",
+      "consumers": [
+        12
+      ],
+      "dtype": "float32",
+      "id": 76,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_27_weight",
+      "producer": null,
+      "shape": [
+        4,
+        12
+      ]
+    },
+    "77": {
+      "constant_name": "dense_27_bias",
+      "consumers": [
+        12
+      ],
+      "dtype": "float32",
+      "id": 77,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_27_bias",
+      "producer": null,
+      "shape": [
+        4
+      ]
+    }
+  }
+}

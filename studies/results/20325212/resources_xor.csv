@@ -1,0 +1,6 @@
+kernel,registers,stack_bytes,shared_bytes,local_bytes
+fp64 infer_batch,32,0,0,0
+fp32 infer_batch,32,0,0,0
+fp16 infer_batch_half2,28,0,0,0
+fp64 automaton infer_one,39,0,0,0
+fp32 automaton infer_one,32,0,0,0

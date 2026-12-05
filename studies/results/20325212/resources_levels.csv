@@ -1,0 +1,6 @@
+kernel,registers,stack_bytes,shared_bytes,local_bytes
+level 1,80,0,0,0
+level 2,80,0,0,0
+level 3,96,0,0,0
+level 4,56,248,0,0
+level 5,71,0,0,0

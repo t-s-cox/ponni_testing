@@ -1,0 +1,618 @@
+job 18731127 on node0387.palmetto.clemson.edu, Fri Oct 30 05:59:59 EDT 2026
+NVIDIA A100 80GB PCIe, 580.178.04, 81920 MiB
+Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads
+torch 2.14.0+cu126 cuda 12.6
+=== train, export to onnx, and compile with ponni's generator
+W1030 06:00:23.652000 3331787 .venv/lib/python3.11/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1030 06:00:23.652000 3331787 .venv/lib/python3.11/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1030 06:00:23.652000 3331787 .venv/lib/python3.11/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1030 06:00:23.653000 3331787 .venv/lib/python3.11/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+final loss 2.788e-05
+ n s e w | logit      -> parity
+ 0 0 0 0 | -13.977975 -> 0
+ 0 0 0 1 | +17.028749 -> 1
+ 0 0 1 0 | +13.460243 -> 1
+ 0 0 1 1 | -11.754290 -> 0
+ 0 1 0 0 | +12.970673 -> 1
+ 0 1 0 1 | -11.668457 -> 0
+ 0 1 1 0 | -10.586370 -> 0
+ 0 1 1 1 | +9.650875 -> 1
+ 1 0 0 0 | +11.714949 -> 1
+ 1 0 0 1 | -14.832611 -> 0
+ 1 0 1 0 | -14.417252 -> 0
+ 1 0 1 1 | +12.673779 -> 1
+ 1 1 0 0 | -8.854907 -> 0
+ 1 1 0 1 | +13.318472 -> 1
+ 1 1 1 0 | +8.945965 -> 1
+ 1 1 1 1 | -9.930973 -> 0
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `FeatureBatchWrapper([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Check the ONNX model...
+[torch.onnx] Check the ONNX model... ✅
+[torch.onnx] Execute the model with ONNX Runtime...
+[torch.onnx] Execute the model with ONNX Runtime... ✅
+[torch.onnx] Verify output accuracy...
+[torch.onnx] Verify output accuracy... ✅
+exported xor4.onnx: max |torch - onnxruntime| = 3.81e-06
+generated /home/tscox/fem-surrogate/examples/xor-demo/generated/Xor4Model.hpp and /home/tscox/fem-surrogate/examples/xor-demo/generated/weights.ponni
+=== cmake -S /home/tscox/fem-surrogate/examples/xor-demo -B /home/tscox/fem-surrogate/examples/xor-demo/build-a100-gpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos/bin/nvcc_wrapper -DXOR_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_CUDA=ON -DKokkos_ARCH_AMPERE80=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using NVIDIA version 12.3.52)
+-- Using -std=c++20 for C++20 standard as feature
+-- Built-in Execution Spaces:
+--     Device Parallel: Kokkos::Cuda
+--     Host Parallel: NoTypeDefined
+--       Host Serial: SERIAL
+-- 
+-- Architectures:
+--  AMPERE80
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: SERIAL;CUDA
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (10.2s)
+-- Generating done (4.6s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/xor-demo/build-a100-gpu
+=== cmake --build /home/tscox/fem-surrogate/examples/xor-demo/build-a100-gpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[ 12%] Built target impl_git_version
+[ 68%] Built target kokkoscore
+[ 81%] Built target kokkosalgorithms
+[ 81%] Built target kokkossimd
+[ 87%] Built target kokkoscontainers
+[ 93%] Building CXX object CMakeFiles/bench_ponni.dir/bench_ponni.cpp.o
+[ 93%] Building CXX object CMakeFiles/rule90_2d.dir/rule90_2d.cpp.o
+[ 96%] Linking CXX executable rule90_2d
+[100%] Linking CXX executable bench_ponni
+[100%] Built target rule90_2d
+[100%] Built target bench_ponni
+=== cmake -S /home/tscox/fem-surrogate/examples/xor-demo -B /home/tscox/fem-surrogate/examples/xor-demo/build-a100-cpu -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DXOR_KOKKOS_SOURCE_DIR=/home/tscox/fem-surrogate/external/ponni/unit/externals/kokkos -DKokkos_ENABLE_OPENMP=ON -DKokkos_ARCH_NATIVE=ON
+-- Setting default Kokkos CXX standard to 20
+-- Kokkos version: 5.2.0
+-- The project name is: Kokkos
+-- Kokkos is configured for CMake languages CXX compilation (using GNU version 12.3.0)
+-- Using -std=c++20 for C++20 standard as feature
+-- SIMD: AVX512 detected
+-- Built-in Execution Spaces:
+--     Device Parallel: NoTypeDefined
+--     Host Parallel: Kokkos::OpenMP
+--       Host Serial: NONE
+-- 
+-- Architectures:
+--  NATIVE
+-- Using bundled desul_atomics copy (desul/desul@83d26f34db50b4fefe30ed4db38b10e04c7a9384)
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK
+-- Performing Test KOKKOS_LINK_OPTIONS_CHECK - Success
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK
+-- Performing Test KOKKOS_COMPILE_OPTIONS_CHECK - Success
+-- Using bundled mdspan copy (kokkos/mdspan@5d4eb209c77f4744980c0b0c2af44636cc81b08b)
+-- Kokkos Backends: OPENMP
+CMake Deprecation Warning at /home/tscox/fem-surrogate/external/ponni/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Configuring done (2.2s)
+-- Generating done (2.5s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/xor-demo/build-a100-cpu
+=== cmake --build /home/tscox/fem-surrogate/examples/xor-demo/build-a100-cpu -j 20
+[  0%] Built target Kokkos_AlwaysCheckGit
+[  6%] Built target impl_git_version
+[ 66%] Built target kokkoscore
+[ 80%] Built target kokkosalgorithms
+[ 80%] Built target kokkossimd
+[ 86%] Built target kokkoscontainers
+[ 93%] Building CXX object CMakeFiles/rule90_2d.dir/rule90_2d.cpp.o
+[ 93%] Building CXX object CMakeFiles/bench_ponni.dir/bench_ponni.cpp.o
+[ 96%] Linking CXX executable rule90_2d
+[ 96%] Built target rule90_2d
+[100%] Linking CXX executable bench_ponni
+[100%] Built target bench_ponni
+=== /home/tscox/fem-surrogate/examples/xor-demo/build-a100-gpu/rule90_2d
+execution space: Cuda
+grid 4000 x 4000 = 16000000 cells, 100 steps, init random
+live cells: 7998992 at step 0, 7998636 at step 100
+verify:  network matches exact at all 100 steps  ok
+time:    NetworkStep    0.308 ms/step,  51.899 Gcells/s (1 network call per cell)
+         ExactStep      0.108 ms/step, 148.405 Gcells/s (same stencil, no network)
+PASS
+=== /home/tscox/fem-surrogate/examples/xor-demo/build-a100-gpu/bench_ponni --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/ponni_gpu.csv
+execution space: Cuda (gpu)
+reference: 109/109 PyTorch outputs match (max |error| 4.77e-06)  ok
+inference  ponni infer_batch  gpu  batch         1    3112.781 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch         1    3106.554 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch         2    1556.408 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch         2    1553.021 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch         4     778.185 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch         4     776.622 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch         8     389.099 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch         8     388.308 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch        16     194.563 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch        16     194.155 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch        32      97.261 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch        32      97.074 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch        64      48.631 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch        64      48.539 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch       128      24.328 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch       128      24.270 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch       256      12.161 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch       256      12.135 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch       512       7.069 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch       512       7.059 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch      1024       3.535 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch      1024       3.529 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch      2048       1.768 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch      2048       1.765 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch      4096       0.922 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch      4096       0.883 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch      8192       0.481 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch      8192       0.481 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch     16384       0.256 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch     16384       0.256 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch     32768       0.127 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch     32768       0.126 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch     65536       0.071 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch     65536       0.071 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch    131072       0.045 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch    131072       0.045 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch    262144       0.030 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch    262144       0.030 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch    524288       0.023 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch    524288       0.023 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch   1048576       0.020 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch   1048576       0.020 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch   2097152       0.020 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch   2097152       0.020 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch   4194304       0.019 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch   4194304       0.020 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch   8388608       0.019 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch   8388608       0.019 ns/sample  wrong 0
+inference  ponni infer_batch  gpu  batch  16777216       0.019 ns/sample  wrong 0
+inference  ponni infer_one    gpu  batch  16777216       0.019 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch         1    3451.471 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch         4     861.632 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch         9     384.146 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch        16     213.344 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch        36      93.756 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch        64      52.642 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch       121      30.276 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch       256      14.316 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch       529       7.913 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch      1024       4.088 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch      2025       2.072 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch      4096       1.006 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch      8281       0.498 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch     16384       0.267 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch     32761       0.144 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch     65536       0.076 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch    131044       0.045 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch    262144       0.032 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch    524176       0.026 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch   1048576       0.022 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch   2096704       0.021 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch   4194304       0.020 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch   8386816       0.020 ns/sample  wrong 0
+automaton  ponni infer_one    gpu  batch  16777216       0.020 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/ponni_gpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/build-a100-cpu/bench_ponni --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/ponni_cpu.csv
+execution space: OpenMP (cpu)
+reference: 109/109 PyTorch outputs match (max |error| 4.77e-06)  ok
+inference  ponni infer_batch  cpu  batch         1    3394.655 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch         1    3462.508 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch         2    1708.287 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch         2    1652.483 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch         4     858.136 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch         4     833.765 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch         8     438.525 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch         8     424.251 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch        16     236.687 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch        16     228.924 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch        32     125.148 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch        32     124.867 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch        64      65.660 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch        64      64.565 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch       128      35.402 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch       128      34.531 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch       256      20.833 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch       256      20.754 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch       512      14.051 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch       512      13.848 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch      1024      10.734 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch      1024      10.533 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch      2048       9.092 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch      2048       8.895 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch      4096       8.326 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch      4096       8.118 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch      8192       7.999 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch      8192       7.779 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch     16384       7.891 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch     16384       7.680 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch     32768       7.858 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch     32768       7.655 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch     65536       7.849 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch     65536       7.650 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch    131072       7.843 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch    131072       7.634 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch    262144       7.828 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch    262144       7.604 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch    524288       7.824 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch    524288       7.603 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch   1048576       7.824 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch   1048576       7.601 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch   2097152       7.822 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch   2097152       7.601 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch   4194304       7.826 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch   4194304       7.601 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch   8388608       7.821 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch   8388608       7.599 ns/sample  wrong 0
+inference  ponni infer_batch  cpu  batch  16777216       7.823 ns/sample  wrong 0
+inference  ponni infer_one    cpu  batch  16777216       7.597 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch         1    3301.451 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch         4     871.833 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch         9     398.498 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch        16     241.466 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch        36     118.036 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch        64      69.908 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch       121      41.693 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch       256      22.793 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch       529      14.541 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch      1024      11.300 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch      2025       9.612 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch      4096       8.769 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch      8281       8.425 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch     16384       8.299 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch     32761       8.261 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch     65536       8.248 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch    131044       8.240 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch    262144       8.232 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch    524176       8.225 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch   1048576       8.222 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch   2096704       8.218 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch   4194304       8.217 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch   8386816       8.214 ns/sample  wrong 0
+automaton  ponni infer_one    cpu  batch  16777216       8.215 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/ponni_cpu.csv
+=== cmake -S /home/tscox/fem-surrogate/examples/xor-demo/libtorch -B /home/tscox/fem-surrogate/examples/xor-demo/build-a100-libtorch -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DTORCH_DIR=/home/tscox/fem-surrogate/examples/xor-demo/.venv/lib/python3.11/site-packages/torch
+-- Configuring done (0.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/tscox/fem-surrogate/examples/xor-demo/build-a100-libtorch
+=== cmake --build /home/tscox/fem-surrogate/examples/xor-demo/build-a100-libtorch -j 20
+[100%] Built target bench_libtorch
+=== /home/tscox/fem-surrogate/examples/xor-demo/build-a100-libtorch/bench_libtorch --device cuda --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/libtorch_gpu.csv
+libtorch on gpu: 20 cpu threads
+inference  libtorch  gpu  batch         1   31059.103 ns/sample  wrong 0
+inference  libtorch  gpu  batch         2   15233.004 ns/sample  wrong 0
+inference  libtorch  gpu  batch         4    7653.715 ns/sample  wrong 0
+inference  libtorch  gpu  batch         8    3805.412 ns/sample  wrong 0
+inference  libtorch  gpu  batch        16    1907.112 ns/sample  wrong 0
+inference  libtorch  gpu  batch        32     961.514 ns/sample  wrong 0
+inference  libtorch  gpu  batch        64     480.342 ns/sample  wrong 0
+inference  libtorch  gpu  batch       128     240.434 ns/sample  wrong 0
+inference  libtorch  gpu  batch       256     120.039 ns/sample  wrong 0
+inference  libtorch  gpu  batch       512      60.963 ns/sample  wrong 0
+inference  libtorch  gpu  batch      1024      30.582 ns/sample  wrong 0
+inference  libtorch  gpu  batch      2048      14.935 ns/sample  wrong 0
+inference  libtorch  gpu  batch      4096       7.495 ns/sample  wrong 0
+inference  libtorch  gpu  batch      8192       3.749 ns/sample  wrong 0
+inference  libtorch  gpu  batch     16384       1.872 ns/sample  wrong 0
+inference  libtorch  gpu  batch     32768       1.222 ns/sample  wrong 0
+inference  libtorch  gpu  batch     65536       1.000 ns/sample  wrong 0
+inference  libtorch  gpu  batch    131072       0.870 ns/sample  wrong 0
+inference  libtorch  gpu  batch    262144       0.809 ns/sample  wrong 0
+inference  libtorch  gpu  batch    524288       0.793 ns/sample  wrong 0
+inference  libtorch  gpu  batch   1048576       0.793 ns/sample  wrong 0
+inference  libtorch  gpu  batch   2097152       0.788 ns/sample  wrong 0
+inference  libtorch  gpu  batch   4194304       0.785 ns/sample  wrong 0
+inference  libtorch  gpu  batch   8388608       0.796 ns/sample  wrong 0
+inference  libtorch  gpu  batch  16777216       0.260 ns/sample  wrong 0
+automaton  libtorch  gpu  batch         1   81557.314 ns/sample  wrong 0
+automaton  libtorch  gpu  batch         4   20128.576 ns/sample  wrong 0
+automaton  libtorch  gpu  batch         9    8959.812 ns/sample  wrong 0
+automaton  libtorch  gpu  batch        16    5042.647 ns/sample  wrong 0
+automaton  libtorch  gpu  batch        36    2249.389 ns/sample  wrong 0
+automaton  libtorch  gpu  batch        64    1268.952 ns/sample  wrong 0
+automaton  libtorch  gpu  batch       121     670.760 ns/sample  wrong 0
+automaton  libtorch  gpu  batch       256     318.391 ns/sample  wrong 0
+automaton  libtorch  gpu  batch       529     155.142 ns/sample  wrong 0
+automaton  libtorch  gpu  batch      1024      79.890 ns/sample  wrong 0
+automaton  libtorch  gpu  batch      2025      40.042 ns/sample  wrong 0
+automaton  libtorch  gpu  batch      4096      19.790 ns/sample  wrong 0
+automaton  libtorch  gpu  batch      8281       9.791 ns/sample  wrong 0
+automaton  libtorch  gpu  batch     16384       4.959 ns/sample  wrong 0
+automaton  libtorch  gpu  batch     32761       2.470 ns/sample  wrong 0
+automaton  libtorch  gpu  batch     65536       1.483 ns/sample  wrong 0
+automaton  libtorch  gpu  batch    131044       1.109 ns/sample  wrong 0
+automaton  libtorch  gpu  batch    262144       0.965 ns/sample  wrong 0
+automaton  libtorch  gpu  batch    524176       0.891 ns/sample  wrong 0
+automaton  libtorch  gpu  batch   1048576       0.869 ns/sample  wrong 0
+automaton  libtorch  gpu  batch   2096704       0.858 ns/sample  wrong 0
+automaton  libtorch  gpu  batch   4194304       0.853 ns/sample  wrong 0
+automaton  libtorch  gpu  batch   8386816       0.865 ns/sample  wrong 0
+automaton  libtorch  gpu  batch  16777216       0.332 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/libtorch_gpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/build-a100-libtorch/bench_libtorch --device cpu --threads 20 --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/libtorch_cpu.csv
+libtorch on cpu: 20 cpu threads
+inference  libtorch  cpu  batch         1    8712.692 ns/sample  wrong 0
+inference  libtorch  cpu  batch         2    4675.562 ns/sample  wrong 0
+inference  libtorch  cpu  batch         4    2344.071 ns/sample  wrong 0
+inference  libtorch  cpu  batch         8    1190.969 ns/sample  wrong 0
+inference  libtorch  cpu  batch        16     834.578 ns/sample  wrong 0
+inference  libtorch  cpu  batch        32     433.900 ns/sample  wrong 0
+inference  libtorch  cpu  batch        64     224.740 ns/sample  wrong 0
+inference  libtorch  cpu  batch       128     121.172 ns/sample  wrong 0
+inference  libtorch  cpu  batch       256      69.746 ns/sample  wrong 0
+inference  libtorch  cpu  batch       512      41.711 ns/sample  wrong 0
+inference  libtorch  cpu  batch      1024      29.318 ns/sample  wrong 0
+inference  libtorch  cpu  batch      2048      23.111 ns/sample  wrong 0
+inference  libtorch  cpu  batch      4096      19.938 ns/sample  wrong 0
+inference  libtorch  cpu  batch      8192      10.089 ns/sample  wrong 0
+inference  libtorch  cpu  batch     16384       3.443 ns/sample  wrong 0
+inference  libtorch  cpu  batch     32768       8.404 ns/sample  wrong 0
+inference  libtorch  cpu  batch     65536       6.907 ns/sample  wrong 0
+inference  libtorch  cpu  batch    131072       1.256 ns/sample  wrong 0
+inference  libtorch  cpu  batch    262144       3.582 ns/sample  wrong 0
+inference  libtorch  cpu  batch    524288       3.213 ns/sample  wrong 0
+inference  libtorch  cpu  batch   1048576       2.862 ns/sample  wrong 0
+inference  libtorch  cpu  batch   2097152       2.796 ns/sample  wrong 0
+inference  libtorch  cpu  batch   4194304       2.909 ns/sample  wrong 0
+inference  libtorch  cpu  batch   8388608       2.806 ns/sample  wrong 0
+inference  libtorch  cpu  batch  16777216       2.741 ns/sample  wrong 0
+automaton  libtorch  cpu  batch         1   29663.059 ns/sample  wrong 0
+automaton  libtorch  cpu  batch         4    7469.724 ns/sample  wrong 0
+automaton  libtorch  cpu  batch         9    3483.640 ns/sample  wrong 0
+automaton  libtorch  cpu  batch        16    2248.289 ns/sample  wrong 0
+automaton  libtorch  cpu  batch        36    1046.511 ns/sample  wrong 0
+automaton  libtorch  cpu  batch        64     599.382 ns/sample  wrong 0
+automaton  libtorch  cpu  batch       121     326.297 ns/sample  wrong 0
+automaton  libtorch  cpu  batch       256     164.997 ns/sample  wrong 0
+automaton  libtorch  cpu  batch       529      89.331 ns/sample  wrong 0
+automaton  libtorch  cpu  batch      1024      56.041 ns/sample  wrong 0
+automaton  libtorch  cpu  batch      2025      37.742 ns/sample  wrong 0
+automaton  libtorch  cpu  batch      4096      28.259 ns/sample  wrong 0
+automaton  libtorch  cpu  batch      8281      15.327 ns/sample  wrong 0
+automaton  libtorch  cpu  batch     16384       9.863 ns/sample  wrong 0
+automaton  libtorch  cpu  batch     32761       6.925 ns/sample  wrong 0
+automaton  libtorch  cpu  batch     65536       4.533 ns/sample  wrong 0
+automaton  libtorch  cpu  batch    131044       2.424 ns/sample  wrong 0
+automaton  libtorch  cpu  batch    262144       1.967 ns/sample  wrong 0
+automaton  libtorch  cpu  batch    524176       1.518 ns/sample  wrong 0
+automaton  libtorch  cpu  batch   1048576       3.381 ns/sample  wrong 0
+automaton  libtorch  cpu  batch   2096704       3.248 ns/sample  wrong 0
+automaton  libtorch  cpu  batch   4194304       3.693 ns/sample  wrong 0
+automaton  libtorch  cpu  batch   8386816       3.453 ns/sample  wrong 0
+automaton  libtorch  cpu  batch  16777216       3.776 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/libtorch_cpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/xor-demo/bench_pytorch.py --device cuda --mode eager --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_eager_gpu.csv
+pytorch eager on gpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch eager  gpu  batch         1   43830.166 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch         2   21548.254 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch         4   10720.132 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch         8    5385.486 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch        16    2688.496 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch        32    1359.382 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch        64     680.009 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch       128     339.306 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch       256     170.451 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch       512      86.075 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch      1024      43.158 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch      2048      21.513 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch      4096      10.664 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch      8192       5.317 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch     16384       2.672 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch     32768       1.339 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch     65536       1.001 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch    131072       0.870 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch    262144       0.810 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch    524288       0.793 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch   1048576       0.793 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch   2097152       0.788 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch   4194304       0.785 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch   8388608       0.796 ns/sample  wrong 0
+inference  pytorch eager  gpu  batch  16777216       0.260 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells         1  121217.791 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells         4   29439.529 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells         9   13029.570 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells        16    7380.704 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells        36    3291.786 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells        64    1850.985 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells       121     985.723 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells       256     465.482 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells       529     227.480 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells      1024     118.128 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells      2025      59.588 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells      4096      29.425 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells      8281      14.488 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells     16384       7.347 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells     32761       3.667 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells     65536       1.871 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells    131044       1.109 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells    262144       0.967 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells    524176       0.892 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells   1048576       0.869 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells   2096704       0.856 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells   4194304       0.854 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells   8386816       0.865 ns/sample  wrong 0
+automaton  pytorch eager  gpu  cells  16777216       0.332 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_eager_gpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/xor-demo/bench_pytorch.py --device cpu --mode eager --threads 20 --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_eager_cpu.csv
+pytorch eager on cpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch eager  cpu  batch         1   18256.131 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch         2    9483.266 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch         4    4763.640 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch         8    2415.162 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch        16    1482.550 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch        32     758.434 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch        64     392.124 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch       128     203.744 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch       256     111.048 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch       512      62.626 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch      1024      39.711 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch      2048      28.516 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch      4096      22.593 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch      8192      11.660 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch     16384       4.191 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch     32768       9.105 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch     65536       6.966 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch    131072       6.022 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch    262144       4.269 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch    524288       3.782 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch   1048576       3.148 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch   2097152       2.857 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch   4194304       2.809 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch   8388608       2.868 ns/sample  wrong 0
+inference  pytorch eager  cpu  batch  16777216       2.728 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells         1   53350.678 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells         4   13500.495 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells         9    6195.983 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells        16    3830.330 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells        36    1756.455 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells        64    1003.390 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells       121     535.439 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells       256     270.296 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells       529     138.478 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells      1024      84.862 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells      2025      50.870 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells      4096      35.825 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells      8281      19.403 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells     16384      10.991 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells     32761       7.924 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells     65536       5.089 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells    131044       2.991 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells    262144       2.033 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells    524176       4.067 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells   1048576       3.714 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells   2096704       3.297 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells   4194304       3.695 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells   8386816       3.568 ns/sample  wrong 0
+automaton  pytorch eager  cpu  cells  16777216       4.433 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_eager_cpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/xor-demo/bench_pytorch.py --device cuda --mode compile --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_compile_gpu.csv
+pytorch compile on gpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch compile  gpu  batch         1  105733.892 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch         2   56435.828 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch         4   28274.695 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch         8   14105.562 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch        16    7053.566 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch        32    3493.072 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch        64    1752.602 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch       128     870.109 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch       256     437.691 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch       512     218.795 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch      1024     111.384 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch      2048      55.775 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch      4096      27.733 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch      8192      13.635 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch     16384       6.830 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch     32768       3.406 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch     65536       1.717 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch    131072       0.859 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch    262144       0.576 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch    524288       0.551 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch   1048576       0.552 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch   2097152       0.548 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch   4194304       0.546 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch   8388608       0.556 ns/sample  wrong 0
+inference  pytorch compile  gpu  batch  16777216       0.555 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells         1   89930.633 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells         4   25524.539 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells         9   11295.106 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells        16    6429.453 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells        36    2837.514 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells        64    1599.457 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells       121     841.669 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells       256     400.415 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells       529     194.397 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells      1024     101.913 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells      2025      51.720 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells      4096      25.529 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells      8281      12.459 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells     16384       6.299 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells     32761       3.135 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells     65536       1.582 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells    131044       0.836 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells    262144       0.770 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells    524176       0.736 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells   1048576       0.730 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells   2096704       0.725 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells   4194304       0.725 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells   8386816       0.723 ns/sample  wrong 0
+automaton  pytorch compile  gpu  cells  16777216       0.723 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_compile_gpu.csv
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/xor-demo/bench_pytorch.py --device cpu --mode compile --threads 20 --output /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_compile_cpu.csv
+pytorch compile on cpu: torch 2.14.0+cu126, 20 cpu threads
+inference  pytorch compile  cpu  batch         1   40953.347 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch         2   31479.028 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch         4   15722.606 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch         8    7921.120 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch        16    3963.654 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch        32    2006.088 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch        64    1012.914 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch       128     521.301 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch       256     275.770 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch       512     153.747 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch      1024      91.399 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch      2048      60.514 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch      4096      45.788 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch      8192      31.350 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch     16384      23.984 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch     32768      20.617 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch     65536      18.638 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch    131072      16.742 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch    262144      16.218 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch    524288      15.836 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch   1048576      16.380 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch   2097152      15.937 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch   4194304      16.085 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch   8388608      16.220 ns/sample  wrong 0
+inference  pytorch compile  cpu  batch  16777216      16.130 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells         1   56951.696 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells         4   21440.242 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells         9    9601.561 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells        16    5377.806 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells        36    2434.779 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells        64    1379.529 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells       121     752.415 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells       256     378.117 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells       529     204.258 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells      1024     126.371 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells      2025      86.073 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells      4096      64.327 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells      8281      50.756 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells     16384      39.539 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells     32761      45.190 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells     65536      32.861 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells    131044      30.015 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells    262144      28.217 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells    524176      27.102 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells   1048576      28.184 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells   2096704      27.859 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells   4194304      29.102 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells   8386816      29.037 ns/sample  wrong 0
+automaton  pytorch compile  cpu  cells  16777216      29.009 ns/sample  wrong 0
+PASS (0 wrong answers in total), results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127/pytorch_compile_cpu.csv
+=== plot
+=== /home/tscox/fem-surrogate/examples/xor-demo/.venv/bin/python /home/tscox/fem-surrogate/examples/xor-demo/plot_results.py /home/tscox/fem-surrogate/examples/xor-demo/results/18731127 --cpu Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz, 20 threads --gpu NVIDIA A100 80GB PCIe
+wrote charts and summary.md to /home/tscox/fem-surrogate/examples/xor-demo/results/18731127
+PASS: results in /home/tscox/fem-surrogate/examples/xor-demo/results/18731127

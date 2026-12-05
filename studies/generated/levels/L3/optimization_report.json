@@ -1,0 +1,651 @@
+{
+  "canonical_node_count": 30,
+  "canonical_operations": [
+    "Transpose",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Add",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Tanh",
+    "Add",
+    "Gemm",
+    "Tanh",
+    "Add",
+    "Add",
+    "Add",
+    "Gemm",
+    "Tanh",
+    "Gemm",
+    "Transpose"
+  ],
+  "dense_chain_schedule": {
+    "decision_counts": {
+      "materialize": 8,
+      "recompute": 0,
+      "retain": 2,
+      "stream": 2
+    },
+    "decisions": [
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          1
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 0,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 27
+      },
+      {
+        "action": "stream",
+        "consumer_ids": [
+          2
+        ],
+        "eliminated_elements": 10,
+        "producer_id": 1,
+        "reason": "selected because dense-pair streaming reduces live scalar storage",
+        "recompute_madds": 0,
+        "tensor_id": 29
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 2,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 31
+      },
+      {
+        "action": "retain",
+        "consumer_ids": [
+          4,
+          5
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 3,
+        "reason": "2 consumers require the activation to remain materialized",
+        "recompute_madds": 0,
+        "tensor_id": 33
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 4,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 35
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 5,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 37
+      },
+      {
+        "action": "retain",
+        "consumer_ids": [
+          7,
+          8,
+          9
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 6,
+        "reason": "3 consumers require the activation to remain materialized",
+        "recompute_madds": 0,
+        "tensor_id": 40
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 7,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 42
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 8,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 44
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          10
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 9,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 47
+      },
+      {
+        "action": "materialize",
+        "consumer_ids": [
+          11
+        ],
+        "eliminated_elements": 0,
+        "producer_id": 10,
+        "reason": "no selected legal streaming edge; materialization preserves dependencies",
+        "recompute_madds": 0,
+        "tensor_id": 50
+      },
+      {
+        "action": "stream",
+        "consumer_ids": [
+          12
+        ],
+        "eliminated_elements": 12,
+        "producer_id": 11,
+        "reason": "selected because dense-pair streaming reduces live scalar storage",
+        "recompute_madds": 0,
+        "tensor_id": 52
+      }
+    ],
+    "eliminated_elements": 22,
+    "eliminated_tensors": [
+      29,
+      52
+    ],
+    "recompute_extra_madds": 0,
+    "workspace_reduction_aggressiveness": 3
+  },
+  "execution_strategies": {
+    "infer_batch": "Kokkos RangePolicy over samples with planned local storage",
+    "infer_batch_half2": "Kokkos RangePolicy over adjacent sample pairs using ponni::TwoHalf and one dependent FP16 accumulation chain per dense dot product",
+    "infer_one": "device-inline fixed SArray inference with planned local storage"
+  },
+  "fused_node_count": 13,
+  "fused_operation_count": 12,
+  "fusion_rejections": [
+    "node 3 (DenseBiasActivation) retains its output because it has 2 consumers: 2 consumers require the activation to remain materialized",
+    "node 6 (DenseBiasActivation) retains its output because it has 3 consumers: 3 consumers require the activation to remain materialized"
+  ],
+  "generated_header": "WorkspaceLevelsL3.hpp",
+  "generated_targets": [
+    "infer_one",
+    "infer_batch",
+    "infer_batch_half2"
+  ],
+  "half2": {
+    "accumulator_type": "one dependent FP16 chain",
+    "batch_lanes": "two adjacent samples",
+    "input_output_views": "float32 API boundary",
+    "launch": "Kokkos RangePolicy over ceil(batch_size / 2)",
+    "multiply_type": "FP16",
+    "weight_storage": "persistent scalar FP16 model-memory view, splatted across both lanes"
+  },
+  "ir_optimization_max_absolute_error": 0.0,
+  "learned_parameter_count": 2227,
+  "manifest": "weights.json",
+  "model_inputs": [
+    {
+      "dtype": "float32",
+      "name": "input",
+      "shape": "(12, batch)"
+    }
+  ],
+  "model_outputs": [
+    {
+      "dtype": "float32",
+      "name": "output",
+      "shape": "(4, batch)"
+    }
+  ],
+  "onnx_ir_version": 10,
+  "onnx_operator_schema_counts": {
+    "Add:14": 5,
+    "Gemm:13": 12,
+    "Tanh:13": 11,
+    "Transpose:13": 2
+  },
+  "onnx_opsets": {
+    "ai.onnx": 20
+  },
+  "operator_counts": {
+    "Add": 5,
+    "Gemm": 12,
+    "Tanh": 11,
+    "Transpose": 2
+  },
+  "optimized_component_operations": [
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "PointwiseRegion",
+    "ElementwiseChain",
+    "Add",
+    "Add",
+    "ElementwiseChain",
+    "Add",
+    "Add",
+    "Add",
+    "DenseBiasActivation",
+    "Dense"
+  ],
+  "optimized_operations": [
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "DenseBiasActivation",
+    "PointwiseRegion",
+    "DenseBiasActivation",
+    "Dense"
+  ],
+  "original_onnx_node_count": 30,
+  "passes": [
+    {
+      "changed": false,
+      "disabled": true,
+      "name": "onnxscript-preprocess",
+      "nodes_after": 30,
+      "nodes_before": 30
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "topological-schedule",
+      "nodes_after": 28,
+      "nodes_before": 30
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "constant-fold",
+      "nodes_after": 28,
+      "nodes_before": 30
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "identity-elimination",
+      "nodes_after": 28,
+      "nodes_before": 30
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "layout-fold",
+      "nodes_after": 28,
+      "nodes_before": 30
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dead-code-elimination",
+      "nodes_after": 28,
+      "nodes_before": 30
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-canonicalization",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-gather-pruning",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-bias-fusion",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "virtual-dense-input-fusion",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 1,
+      "name": "silu-fusion",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 1,
+      "name": "decomposed-activation-canonicalization",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 1,
+      "name": "decomposed-softmax-canonicalization",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 1,
+      "name": "decomposed-layernorm-canonicalization",
+      "nodes_after": 28,
+      "nodes_before": 28
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-activation-fusion",
+      "nodes_after": 17,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "residual-activation-fusion",
+      "nodes_after": 17,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-residual-activation-fusion",
+      "nodes_after": 17,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dense-epilogue-fusion",
+      "nodes_after": 17,
+      "nodes_before": 28
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "comparison-where-fusion",
+      "nodes_after": 13,
+      "nodes_before": 17
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "elementwise-chain-fusion",
+      "nodes_after": 13,
+      "nodes_before": 17
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "pointwise-region-fusion",
+      "nodes_after": 13,
+      "nodes_before": 17
+    },
+    {
+      "changed": false,
+      "disabled": false,
+      "iterations": 2,
+      "name": "mapped-reduction-fusion",
+      "nodes_after": 13,
+      "nodes_before": 17
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "dead-code-cleanup",
+      "nodes_after": 13,
+      "nodes_before": 13
+    },
+    {
+      "changed": true,
+      "disabled": false,
+      "iterations": 2,
+      "name": "final-schedule",
+      "nodes_after": 13,
+      "nodes_before": 13
+    }
+  ],
+  "sample_local_storage": {
+    "batch_input_staging_bytes": 48,
+    "batch_input_staging_elements": 12,
+    "extra_recomputation_madds": 0,
+    "mask_plan": {
+      "estimated_stack_bytes": 0,
+      "external_workspace_bytes": 0,
+      "heuristic_elements": 0,
+      "optimality_proven": true,
+      "placement_strategy": "exact-enumeration",
+      "reused_tensors": 0,
+      "slots": {},
+      "total_elements": 0
+    },
+    "mask_workspace_bytes": 0,
+    "mask_workspace_elements": 0,
+    "plan": {
+      "estimated_stack_bytes": 252,
+      "external_workspace_bytes": 0,
+      "heuristic_elements": 63,
+      "optimality_proven": false,
+      "placement_strategy": "heuristic",
+      "reused_tensors": 3,
+      "slots": {
+        "27": {
+          "first_use": 0,
+          "last_use": 2,
+          "offset": 0,
+          "size": 20
+        },
+        "31": {
+          "first_use": 2,
+          "last_use": 10,
+          "offset": 20,
+          "size": 6
+        },
+        "33": {
+          "first_use": 3,
+          "last_use": 5,
+          "offset": 26,
+          "size": 30
+        },
+        "35": {
+          "first_use": 4,
+          "last_use": 10,
+          "offset": 0,
+          "size": 6
+        },
+        "37": {
+          "first_use": 5,
+          "last_use": 10,
+          "offset": 6,
+          "size": 6
+        },
+        "40": {
+          "first_use": 6,
+          "last_use": 9,
+          "offset": 26,
+          "size": 25
+        },
+        "42": {
+          "first_use": 7,
+          "last_use": 12,
+          "offset": 12,
+          "size": 6
+        },
+        "44": {
+          "first_use": 8,
+          "last_use": 10,
+          "offset": 51,
+          "size": 6
+        },
+        "47": {
+          "first_use": 9,
+          "last_use": 10,
+          "offset": 57,
+          "size": 6
+        },
+        "50": {
+          "first_use": 7,
+          "last_use": 12,
+          "offset": 12,
+          "size": 6
+        }
+      },
+      "total_elements": 63
+    },
+    "recomputed_activations": 0,
+    "streamed_dense_pairs": 2,
+    "workspace_bytes": 252,
+    "workspace_elements": 63
+  },
+  "storage": {
+    "estimated_stack_bytes": 252,
+    "external_workspace_bytes": 0,
+    "heuristic_elements": 63,
+    "mask_plan": {
+      "estimated_stack_bytes": 0,
+      "external_workspace_bytes": 0,
+      "heuristic_elements": 0,
+      "optimality_proven": true,
+      "placement_strategy": "exact-enumeration",
+      "reused_tensors": 0,
+      "slots": {},
+      "total_elements": 0
+    },
+    "optimality_proven": false,
+    "placement_strategy": "heuristic",
+    "reused_tensors": 3,
+    "slots": {
+      "27": {
+        "first_use": 0,
+        "last_use": 2,
+        "offset": 0,
+        "size": 20
+      },
+      "31": {
+        "first_use": 2,
+        "last_use": 10,
+        "offset": 20,
+        "size": 6
+      },
+      "33": {
+        "first_use": 3,
+        "last_use": 5,
+        "offset": 26,
+        "size": 30
+      },
+      "35": {
+        "first_use": 4,
+        "last_use": 10,
+        "offset": 0,
+        "size": 6
+      },
+      "37": {
+        "first_use": 5,
+        "last_use": 10,
+        "offset": 6,
+        "size": 6
+      },
+      "40": {
+        "first_use": 6,
+        "last_use": 9,
+        "offset": 26,
+        "size": 25
+      },
+      "42": {
+        "first_use": 7,
+        "last_use": 12,
+        "offset": 12,
+        "size": 6
+      },
+      "44": {
+        "first_use": 8,
+        "last_use": 10,
+        "offset": 51,
+        "size": 6
+      },
+      "47": {
+        "first_use": 9,
+        "last_use": 10,
+        "offset": 57,
+        "size": 6
+      },
+      "50": {
+        "first_use": 7,
+        "last_use": 12,
+        "offset": 12,
+        "size": 6
+      }
+    },
+    "total_elements": 63
+  },
+  "weights": "weights.ponni",
+  "workspace_reduction_aggressiveness": 3
+}

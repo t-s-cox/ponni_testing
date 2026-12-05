@@ -1,0 +1,82 @@
+{
+  "format": "ponni-safetensors",
+  "format_version": 1,
+  "header_bytes": 552,
+  "learned_parameter_count": 49,
+  "model_fingerprint": "fnv1a64:c30330a0d13d6bd9",
+  "model_num_inputs": 4,
+  "model_num_outputs": 1,
+  "payload_bytes": 196,
+  "payload_checksum_fnv1a64": "fnv1a64:986b3aa4806ab403",
+  "scalar_type": "float32",
+  "schema_fingerprint": "fnv1a64:dc2598905760a93f",
+  "tensor_count": 4,
+  "tensors": [
+    {
+      "byte_offset": 560,
+      "byte_size": 32,
+      "canonical_layout": "output",
+      "data_offsets": [
+        0,
+        32
+      ],
+      "dtype": "F32",
+      "element_offset": 0,
+      "learned": true,
+      "name": "dense_0_bias",
+      "shape": [
+        8
+      ]
+    },
+    {
+      "byte_offset": 592,
+      "byte_size": 128,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        32,
+        160
+      ],
+      "dtype": "F32",
+      "element_offset": 8,
+      "learned": true,
+      "name": "dense_0_weight",
+      "shape": [
+        8,
+        4
+      ]
+    },
+    {
+      "byte_offset": 720,
+      "byte_size": 4,
+      "canonical_layout": "output",
+      "data_offsets": [
+        160,
+        164
+      ],
+      "dtype": "F32",
+      "element_offset": 40,
+      "learned": true,
+      "name": "dense_2_bias",
+      "shape": [
+        1
+      ]
+    },
+    {
+      "byte_offset": 724,
+      "byte_size": 32,
+      "canonical_layout": "output_input",
+      "data_offsets": [
+        164,
+        196
+      ],
+      "dtype": "F32",
+      "element_offset": 41,
+      "learned": true,
+      "name": "dense_2_weight",
+      "shape": [
+        1,
+        8
+      ]
+    }
+  ]
+}

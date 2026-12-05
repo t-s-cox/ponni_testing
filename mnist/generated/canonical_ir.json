@@ -1,0 +1,224 @@
+{
+  "constants": {
+    "dense_0_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_0_bias",
+      "shape": [
+        128
+      ]
+    },
+    "dense_0_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_0_weight",
+      "shape": [
+        128,
+        784
+      ]
+    },
+    "dense_2_bias": {
+      "canonical_layout": "output",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_2_bias",
+      "shape": [
+        10
+      ]
+    },
+    "dense_2_weight": {
+      "canonical_layout": "output_input",
+      "dtype": "float32",
+      "learned": true,
+      "name": "dense_2_weight",
+      "shape": [
+        10,
+        128
+      ]
+    }
+  },
+  "inputs": [
+    0
+  ],
+  "metadata": {
+    "batch_symbol": "batch",
+    "ir_version": 10,
+    "operator_counts": {
+      "Gemm": 2,
+      "Relu": 1,
+      "Transpose": 2
+    },
+    "operator_schema_counts": {
+      "Gemm:13": 2,
+      "Relu:14": 1,
+      "Transpose:13": 2
+    },
+    "opset": 20,
+    "opsets": {
+      "ai.onnx": 20
+    },
+    "orientation": "features_batch",
+    "original_node_count": 5,
+    "source": "mnist.onnx"
+  },
+  "nodes": [
+    {
+      "attributes": {
+        "activation": "Relu",
+        "activation_attributes": {},
+        "bias": 10,
+        "weight": 9
+      },
+      "id": 0,
+      "inputs": [
+        0,
+        9,
+        10
+      ],
+      "op": "DenseBiasActivation",
+      "outputs": [
+        7
+      ],
+      "source_name": "node_linear"
+    },
+    {
+      "attributes": {
+        "bias": 12,
+        "weight": 11
+      },
+      "id": 1,
+      "inputs": [
+        7,
+        11,
+        12
+      ],
+      "op": "Dense",
+      "outputs": [
+        8
+      ],
+      "source_name": "node_linear_1"
+    }
+  ],
+  "outputs": [
+    8
+  ],
+  "tensors": {
+    "0": {
+      "constant_name": null,
+      "consumers": [
+        0
+      ],
+      "dtype": "float32",
+      "id": 0,
+      "is_constant": false,
+      "is_input": true,
+      "is_output": false,
+      "name": "input",
+      "producer": null,
+      "shape": [
+        784,
+        "batch"
+      ]
+    },
+    "10": {
+      "constant_name": "dense_0_bias",
+      "consumers": [
+        0
+      ],
+      "dtype": "float32",
+      "id": 10,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_0_bias",
+      "producer": null,
+      "shape": [
+        128
+      ]
+    },
+    "11": {
+      "constant_name": "dense_2_weight",
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 11,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_2_weight",
+      "producer": null,
+      "shape": [
+        10,
+        128
+      ]
+    },
+    "12": {
+      "constant_name": "dense_2_bias",
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 12,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_2_bias",
+      "producer": null,
+      "shape": [
+        10
+      ]
+    },
+    "7": {
+      "constant_name": null,
+      "consumers": [
+        1
+      ],
+      "dtype": "float32",
+      "id": 7,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": false,
+      "name": "relu",
+      "producer": 0,
+      "shape": [
+        "batch",
+        128
+      ]
+    },
+    "8": {
+      "constant_name": null,
+      "consumers": [],
+      "dtype": "float32",
+      "id": 8,
+      "is_constant": false,
+      "is_input": false,
+      "is_output": true,
+      "name": "linear_1",
+      "producer": 1,
+      "shape": [
+        "batch",
+        10
+      ]
+    },
+    "9": {
+      "constant_name": "dense_0_weight",
+      "consumers": [
+        0
+      ],
+      "dtype": "float32",
+      "id": 9,
+      "is_constant": true,
+      "is_input": false,
+      "is_output": false,
+      "name": "dense_0_weight",
+      "producer": null,
+      "shape": [
+        128,
+        784
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+network,implementation,precision,device,samples,accuracy,disagree_vs_fp64,max_abs_error,mean_abs_error,tensor_cores
+mnist,pytorch eager,fp64,gpu,10000,0.977300,0,1.421085e-14,1.024055e-15,yes

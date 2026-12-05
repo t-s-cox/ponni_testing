@@ -1,0 +1,2 @@
+network,implementation,precision,device,samples,accuracy,disagree_vs_fp64,max_abs_error,mean_abs_error,tensor_cores
+xor,pytorch eager,fp64,cpu,16,1.000000,0,3.552714e-15,1.665335e-15,no

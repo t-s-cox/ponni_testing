@@ -1,0 +1,4 @@
+network,implementation,precision,device,samples,accuracy,disagree_vs_fp64,max_abs_error,mean_abs_error,tensor_cores
+mnist,ponni infer_batch,fp64,gpu,10000,0.977300,0,1.776357e-14,1.689079e-15,no
+mnist,ponni infer_batch,fp32,gpu,10000,0.977300,0,1.364372e-05,9.643798e-07,no
+mnist,ponni infer_batch_half2,fp16,gpu,10000,0.977300,0,1.157410e-01,7.895648e-03,no
