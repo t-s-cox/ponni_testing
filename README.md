@@ -15,7 +15,7 @@ on an NVIDIA A100 and an Intel Xeon. The final report is in `report/PONNI_final_
 | `mnist` | 784-128-10 ReLU MNIST classifier; inference and classification benchmarks |
 | `studies` | workspace-reduction levels 1-5 on the PONNI test network; FP64/FP32/FP16 speed and accuracy |
 | `figures` | workspace diagrams, roofline, automaton images (`output/`); `data/` holds the automaton states they use |
-| `presentation` | slide deck and the script that builds it |
+| `presentation` | slide deck |
 | `report` | final report |
 | `requirements.txt`, `.venv` | the Python environment for all folders |
 
