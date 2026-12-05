@@ -24,10 +24,10 @@ Each of `xor`, `mnist` and `studies` has `train.py` or the study scripts, the be
 `results/<job id>/` (the CSV files, figures, `summary.md`, `captions.md` and `run_info.txt` of the run in the report,
 with its Slurm log beside it).
 
-## Reproduce
+## Reproduce (on Clemson Palmetto 2)
 
 1. Get this repository, PONNI (commit `0d6c259`, the version in the report) and Kokkos 5.2.0, and make the Python
-   environment. Do this once, on a login node:
+   environment.
 
    ```bash
    git clone https://github.com/t-s-cox/ponni_testing.git ~/ponni_testing
@@ -64,25 +64,7 @@ with its Slurm log beside it).
    cd figures && for s in workspace_xor workspace_levels make_figures; do ../.venv/bin/python $s.py; done
    ```
 
-4. Build the slides (needs Node.js, for example from `conda create -p ~/node -c conda-forge nodejs`):
-
-   ```bash
-   cd presentation && npm install && node build_deck.js
-   ```
-
 Expect the same correctness results (0 wrong answers, 97.73% MNIST accuracy, 0 changed predictions) and timings
 within a few percent. Training runs on the CPU, so the weights repeat bit for bit only on the same CPU model and thread
 count (the A100 nodes have an Intel Xeon Platinum 8358). On another CPU they differ in about the fifth digit: the XOR
 network still gets all 16 cases right, and the MNIST accuracy can change slightly.
-
-## Profiling (Nsight Compute)
-
-Palmetto does not let users read GPU counters (`RmProfilingAdminOnly=1`), so profile on another machine. The automaton
-kernels are named functors; skipping 105 launches selects a launch in the timing phase:
-
-```bash
-ncu --kernel-name-base demangled -k regex:network_step --launch-skip 105 --launch-count 1 --set full -o automaton_network xor/build/gpu/automaton
-ncu --kernel-name-base demangled -k regex:exact_step   --launch-skip 105 --launch-count 1 --set full -o automaton_exact   xor/build/gpu/automaton
-```
-
-The MNIST classification kernel is `classify_step` in `mnist/build/gpu/bench_ponni`.
